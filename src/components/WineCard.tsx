@@ -18,7 +18,6 @@ export function WineCard({ wine, locale, dict }: Props) {
       className="group flex flex-col items-center text-center transition-transform duration-500 hover:-translate-y-1"
     >
       <div className="relative w-full aspect-[3/4] overflow-hidden bg-parchment border border-taupe/40 shadow-sm">
-        <div className="absolute inset-0 bg-parchment-grain opacity-80" />
         <Image
           src={wine.image}
           alt={wine.name[locale]}
@@ -29,16 +28,12 @@ export function WineCard({ wine, locale, dict }: Props) {
         <div className="absolute inset-0 ring-1 ring-inset ring-gold/15 pointer-events-none" />
       </div>
 
-      <span className="eyebrow mt-6 text-lilac-deep">
-        {wine.kindLabel[locale]}
-      </span>
-      <h3 className="font-serif text-3xl md:text-4xl mt-1 text-aubergine">
+      <span className="eyebrow mt-7">{wine.kindLabel[locale]}</span>
+      <h3 className="font-serif text-3xl md:text-[2.5rem] mt-2 text-aubergine leading-none tracking-tight">
         {wine.name[locale]}
       </h3>
-      <p className="italic text-aubergine/75 mt-2 max-w-xs">
-        {wine.tagline[locale]}
-      </p>
-      <span className="mt-4 font-wordmark text-[0.72rem] tracking-[0.32em] text-burgundy group-hover:text-gold transition-colors">
+      <p className="lead mt-3 max-w-xs">{wine.tagline[locale]}</p>
+      <span className="mt-5 font-wordmark text-[0.72rem] tracking-[0.36em] text-lilac-deep group-hover:text-aubergine transition-colors">
         {dict.assortment.learnMore} →
       </span>
     </Link>

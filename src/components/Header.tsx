@@ -37,7 +37,7 @@ export function Header({ locale, dict }: Props) {
               <Link
                 href={link.href}
                 onClick={() => setOpen(false)}
-                className="text-aubergine/80 transition-colors hover:text-burgundy"
+                className="text-aubergine/80 transition-colors hover:text-lilac-deep"
               >
                 {link.label}
               </Link>
@@ -93,7 +93,7 @@ export function Header({ locale, dict }: Props) {
                 <Link
                   href={link.href}
                   onClick={() => setOpen(false)}
-                  className="text-aubergine hover:text-burgundy"
+                  className="text-aubergine hover:text-lilac-deep"
                 >
                   {link.label}
                 </Link>

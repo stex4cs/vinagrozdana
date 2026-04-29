@@ -18,14 +18,14 @@ export function LanguageSwitcher({ locale, variant = "dark" }: Props) {
     variant === "dark" ? "text-aubergine/70" : "text-cream-soft/70";
   const activeTone =
     variant === "dark"
-      ? "text-burgundy hover:text-burgundy"
+      ? "text-lilac-deep hover:text-lilac-deep"
       : "text-gold-soft hover:text-gold-soft";
   const hoverTone =
-    variant === "dark" ? "hover:text-burgundy" : "hover:text-gold-soft";
+    variant === "dark" ? "hover:text-lilac-deep" : "hover:text-gold-soft";
 
   return (
     <div
-      className={`font-wordmark text-[0.72rem] tracking-[0.32em] flex items-center gap-3 ${baseTone}`}
+      className={`font-wordmark text-[0.72rem] tracking-[0.36em] flex items-center gap-3 ${baseTone}`}
     >
       {locales.map((loc, i) => {
         const target = rest ? `/${loc}/${rest}` : `/${loc}`;

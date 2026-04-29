@@ -54,8 +54,8 @@ export default async function PostPage({ params }: { params: Params }) {
         </div>
       </header>
 
-      <div className="mx-auto max-w-3xl px-6 lg:px-10 py-16 lg:py-20">
-        <div className="space-y-6 text-lg md:text-xl leading-relaxed text-aubergine/85">
+      <div className="mx-auto max-w-3xl px-6 lg:px-10 py-20 lg:py-24">
+        <div className="prose-body">
           {post.body[locale].map((para, i) => (
             <p key={i} className={i === 0 ? "drop-cap text-justify" : "text-justify"}>
               {para}
@@ -66,7 +66,7 @@ export default async function PostPage({ params }: { params: Params }) {
         <div className="mt-16 flex justify-center">
           <Link
             href={`/${locale}/${dict.routes.blog}`}
-            className="font-wordmark text-[0.78rem] tracking-[0.32em] text-burgundy border-b border-gold pb-1 hover:text-aubergine hover:border-aubergine transition-colors"
+            className="font-wordmark text-[0.78rem] tracking-[0.36em] text-lilac-deep border-b border-gold pb-1 hover:text-aubergine hover:border-aubergine transition-colors"
           >
             ← {dict.blog.backCta}
           </Link>

@@ -1,19 +1,27 @@
 @import "tailwindcss";
 
 :root {
-  /* Brand palette — vintage aristocratic, lilac/cream base with wine accents */
-  --color-cream: #f4ead8;
-  --color-cream-soft: #faf3e3;
-  --color-parchment: #ebdfc8;
-  --color-lilac: #b9a4c9;
-  --color-lilac-deep: #6b4f7a;
-  --color-aubergine: #3d2a44;
-  --color-ink: #1f1424;
-  --color-burgundy: #6b1a2c;
+  /* Brand palette — leans into lavender / plum, with cream + gold + burgundy accents */
+  --color-cream-soft: #f4ecf2;     /* warm lavender white — page background */
+  --color-cream:      #ece0ea;     /* slightly deeper lavender cream */
+  --color-parchment:  #d8c8d8;     /* lavender taupe — cards / image frames */
+
+  --color-lilac-soft: #d8c5e0;     /* very pale lilac */
+  --color-lilac:      #b696c8;     /* mid lilac */
+  --color-lilac-deep: #6e3f8a;     /* vivid plum — primary accent */
+  --color-plum:       #4a2560;     /* deep plum — primary buttons */
+  --color-plum-deep:  #2f1840;     /* deep plum hover */
+
+  --color-aubergine:  #2b1838;     /* very deep purple-aubergine — primary text */
+  --color-ink:        #160a22;     /* near-black plum */
+
+  --color-burgundy:      #6b1a2c;  /* reserved for Osveta accents */
   --color-burgundy-deep: #4a0f1d;
-  --color-gold: #b08d3a;
+
+  --color-gold:      #b08d3a;
   --color-gold-soft: #d4b878;
-  --color-taupe: #c9b6a3;
+
+  --color-taupe: #b8a0c0;          /* lavender taupe — borders */
 
   --background: var(--color-cream-soft);
   --foreground: var(--color-aubergine);
@@ -23,22 +31,25 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
 
-  --color-cream: var(--color-cream);
+  --color-cream:      var(--color-cream);
   --color-cream-soft: var(--color-cream-soft);
-  --color-parchment: var(--color-parchment);
-  --color-lilac: var(--color-lilac);
+  --color-parchment:  var(--color-parchment);
+  --color-lilac-soft: var(--color-lilac-soft);
+  --color-lilac:      var(--color-lilac);
   --color-lilac-deep: var(--color-lilac-deep);
-  --color-aubergine: var(--color-aubergine);
-  --color-ink: var(--color-ink);
-  --color-burgundy: var(--color-burgundy);
+  --color-plum:       var(--color-plum);
+  --color-plum-deep:  var(--color-plum-deep);
+  --color-aubergine:  var(--color-aubergine);
+  --color-ink:        var(--color-ink);
+  --color-burgundy:      var(--color-burgundy);
   --color-burgundy-deep: var(--color-burgundy-deep);
-  --color-gold: var(--color-gold);
+  --color-gold:      var(--color-gold);
   --color-gold-soft: var(--color-gold-soft);
-  --color-taupe: var(--color-taupe);
+  --color-taupe:     var(--color-taupe);
 
-  --font-serif: var(--font-cormorant);
+  --font-serif:   var(--font-cormorant);
   --font-display: var(--font-marcellus);
-  --font-sans: var(--font-inter);
+  --font-sans:    var(--font-inter);
 }
 
 html {
@@ -51,37 +62,98 @@ body {
   font-size: 1.0625rem;
   line-height: 1.7;
   letter-spacing: 0.005em;
+  font-feature-settings: "kern" 1, "liga" 1, "calt" 1, "onum" 1;
   background: var(--background);
   color: var(--foreground);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-cormorant), Georgia, serif;
   font-weight: 500;
-  letter-spacing: 0.005em;
+  letter-spacing: -0.005em;
   color: var(--color-aubergine);
+  text-wrap: balance;
 }
+
+p {
+  text-wrap: pretty;
+  hyphens: auto;
+}
+
+/* ——— Display typography helpers ——— */
 
 .font-wordmark {
   font-family: var(--font-marcellus), Georgia, serif;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
+  font-feature-settings: "kern" 1, "liga" 1;
 }
 
 .eyebrow {
   font-family: var(--font-marcellus), Georgia, serif;
   font-size: 0.78rem;
-  letter-spacing: 0.32em;
+  letter-spacing: 0.36em;
   text-transform: uppercase;
+  color: var(--color-lilac-deep);
+  font-feature-settings: "kern" 1;
+}
+
+/* Hero / display title — fluid sizing, very tight leading, italic accents */
+.display-hero {
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(2.75rem, 6vw + 0.5rem, 6.5rem);
+  line-height: 0.98;
+  letter-spacing: -0.018em;
+  color: var(--color-aubergine);
+}
+.display-hero em {
+  font-style: italic;
+  font-weight: 400;
   color: var(--color-lilac-deep);
 }
 
-/* Subtle parchment paper texture used on hero / section backgrounds */
+.display-section {
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-weight: 500;
+  font-size: clamp(2rem, 3vw + 1rem, 3.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.012em;
+  color: var(--color-aubergine);
+}
+.display-section em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--color-lilac-deep);
+}
+
+.lead {
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.15rem, 1vw + 1rem, 1.5rem);
+  line-height: 1.55;
+  color: color-mix(in srgb, var(--color-aubergine) 80%, transparent);
+}
+
+/* Long-form prose body */
+.prose-body {
+  font-size: 1.125rem;
+  line-height: 1.75;
+  max-width: 62ch;
+  color: color-mix(in srgb, var(--color-aubergine) 85%, transparent);
+}
+.prose-body > p + p { margin-top: 1.15rem; }
+
+/* ——— Backgrounds ——— */
+
 .bg-parchment-grain {
   background-color: var(--color-cream-soft);
   background-image:
-    radial-gradient(rgba(107, 79, 122, 0.05) 1px, transparent 1px),
-    radial-gradient(rgba(107, 26, 44, 0.04) 1px, transparent 1px);
+    radial-gradient(rgba(110, 63, 138, 0.06) 1px, transparent 1px),
+    radial-gradient(rgba(176, 141, 58, 0.04) 1px, transparent 1px);
   background-size: 22px 22px, 38px 38px;
   background-position: 0 0, 11px 11px;
 }
@@ -95,7 +167,14 @@ h1, h2, h3, h4, h5, h6 {
   background-position: 0 0, 11px 11px;
 }
 
-/* Hairline gold rule used between sections */
+.bg-lilac-veil {
+  background:
+    radial-gradient(circle at 20% 10%, rgba(216, 197, 224, 0.55), transparent 55%),
+    radial-gradient(circle at 80% 90%, rgba(182, 150, 200, 0.45), transparent 60%),
+    var(--color-cream-soft);
+}
+
+/* Hairline gold rule */
 .rule-gold {
   height: 1px;
   background: linear-gradient(
@@ -107,41 +186,38 @@ h1, h2, h3, h4, h5, h6 {
   );
 }
 
-/* Decorative ornament: thin gold flourish typically wrapping a label */
-.ornament-flourish::before,
-.ornament-flourish::after {
-  content: "";
-  display: inline-block;
-  width: 2.5rem;
-  height: 1px;
-  background: linear-gradient(to right, transparent, var(--color-gold));
-  vertical-align: middle;
-  margin: 0 0.9rem;
-}
-.ornament-flourish::after {
-  background: linear-gradient(to left, transparent, var(--color-gold));
-}
-
 /* Drop cap for editorial paragraphs */
 .drop-cap::first-letter {
   font-family: var(--font-marcellus), Georgia, serif;
-  font-size: 3.4rem;
-  line-height: 1;
+  font-size: 3.6rem;
+  line-height: 0.9;
   float: left;
-  margin: 0.25rem 0.65rem 0 0;
-  color: var(--color-burgundy);
+  margin: 0.35rem 0.7rem 0 0;
+  color: var(--color-lilac-deep);
+  font-weight: 400;
 }
 
-/* Smooth fade-in for content blocks */
+/* Fade-in */
 @keyframes fade-rise {
   from { opacity: 0; transform: translateY(0.75rem); }
   to   { opacity: 1; transform: translateY(0); }
 }
-.fade-rise {
-  animation: fade-rise 0.7s ease-out both;
-}
+.fade-rise { animation: fade-rise 0.7s ease-out both; }
 
 ::selection {
-  background: var(--color-lilac);
+  background: var(--color-lilac-deep);
   color: var(--color-cream-soft);
+}
+
+/* Link underline that grows on hover (used in body prose) */
+.link-elegant {
+  background-image: linear-gradient(to right, var(--color-gold), var(--color-gold));
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  background-size: 100% 1px;
+  transition: color 0.25s ease, background-size 0.25s ease;
+}
+.link-elegant:hover {
+  color: var(--color-lilac-deep);
+  background-size: 100% 2px;
 }

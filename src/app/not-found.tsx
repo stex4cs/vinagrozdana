@@ -5,7 +5,7 @@ import { defaultLocale } from "@/lib/i18n";
 export default function NotFound() {
   return (
     <div className="min-h-[70vh] flex flex-col items-center justify-center text-center px-6 py-20 bg-parchment-grain">
-      <p className="font-wordmark text-[0.78rem] tracking-[0.32em] text-burgundy">
+      <p className="font-wordmark text-[0.78rem] tracking-[0.36em] text-lilac-deep">
         404
       </p>
       <h1 className="font-serif text-5xl md:text-6xl text-aubergine mt-4">
@@ -17,7 +17,7 @@ export default function NotFound() {
       </p>
       <Link
         href={`/${defaultLocale}`}
-        className="mt-10 px-8 py-3 bg-burgundy text-cream-soft font-wordmark text-[0.78rem] tracking-[0.32em] hover:bg-burgundy-deep transition-colors"
+        className="mt-10 px-8 py-3 bg-plum text-cream-soft font-wordmark text-[0.78rem] tracking-[0.36em] hover:bg-plum-deep transition-colors"
       >
         Početna
       </Link>

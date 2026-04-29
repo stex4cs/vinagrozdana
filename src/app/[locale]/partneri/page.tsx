@@ -39,7 +39,7 @@ export default async function PartnersPage({ params }: { params: Params }) {
                 href={partner.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-6 self-start font-wordmark text-[0.72rem] tracking-[0.32em] text-burgundy border-b border-gold pb-1 hover:text-aubergine hover:border-aubergine transition-colors"
+                className="mt-6 self-start font-wordmark text-[0.72rem] tracking-[0.36em] text-lilac-deep border-b border-gold pb-1 hover:text-aubergine hover:border-aubergine transition-colors"
               >
                 {dict.partners.visitCta} →
               </a>

@@ -19,7 +19,7 @@ export function BrandMark({
   size = "md",
 }: BrandMarkProps) {
   const tone = variant === "dark" ? "text-aubergine" : "text-cream-soft";
-  const accent = variant === "dark" ? "text-burgundy" : "text-gold-soft";
+  const accent = variant === "dark" ? "text-lilac-deep" : "text-gold-soft";
   const s = sizes[size];
 
   return (
@@ -30,7 +30,7 @@ export function BrandMark({
     >
       <GrapeCluster className={accent} size={s.icon} />
       <span
-        className={`font-wordmark ${s.wordmark} tracking-[0.32em] opacity-80`}
+        className={`font-wordmark ${s.wordmark} tracking-[0.36em] opacity-80`}
       >
         Vina
       </span>

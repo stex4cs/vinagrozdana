@@ -38,13 +38,13 @@ export default async function FounderPage({ params }: { params: Params }) {
             </p>
           </div>
 
-          <div className="md:col-span-3 space-y-6 text-lg md:text-xl leading-relaxed text-aubergine/85">
+          <div className="md:col-span-3 prose-body">
             {dict.founder.body.map((para, i) => (
               <p key={i} className={i === 0 ? "drop-cap text-justify" : "text-justify"}>
                 {para}
               </p>
             ))}
-            <Ornament className="text-gold mt-4" width={180} />
+            <Ornament className="text-gold mt-6" width={180} />
           </div>
         </div>
       </div>

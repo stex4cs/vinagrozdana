@@ -29,7 +29,7 @@ export default async function ContactPage({ params }: { params: Params }) {
               href="https://www.instagram.com/vina.grozdana/"
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-2 inline-block font-serif text-2xl text-aubergine hover:text-burgundy transition-colors"
+              className="mt-2 inline-block font-serif text-2xl text-aubergine hover:text-lilac-deep transition-colors"
             >
               @vina.grozdana
             </a>

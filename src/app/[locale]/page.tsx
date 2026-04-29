@@ -20,7 +20,7 @@ export default async function HomePage({ params }: { params: Params }) {
   return (
     <>
       {/* HERO */}
-      <section className="relative overflow-hidden bg-parchment-grain">
+      <section className="relative overflow-hidden bg-lilac-veil">
         <CornerOrnament className="absolute top-6 left-6 text-gold/60" size={120} />
         <CornerOrnament
           className="absolute top-6 right-6 text-gold/60 -scale-x-100"
@@ -35,33 +35,27 @@ export default async function HomePage({ params }: { params: Params }) {
           size={120}
         />
 
-        <div className="mx-auto max-w-5xl px-6 lg:px-10 pt-24 pb-28 lg:pt-32 lg:pb-36 text-center fade-rise">
+        <div className="mx-auto max-w-5xl px-6 lg:px-10 pt-28 pb-32 lg:pt-36 lg:pb-40 text-center fade-rise">
           <p className="eyebrow">{dict.home.eyebrow}</p>
-          <h1 className="font-serif text-5xl md:text-7xl leading-[1.05] tracking-tight text-aubergine mt-8">
+          <h1 className="display-hero mt-8">
             {heroLines.map((line, i) => (
               <span key={i} className="block">
-                {i === heroLines.length - 1 ? (
-                  <em className="italic text-burgundy">{line}</em>
-                ) : (
-                  line
-                )}
+                {i === heroLines.length - 1 ? <em>{line}</em> : line}
               </span>
             ))}
           </h1>
-          <Ornament className="text-gold mx-auto mt-10" width={220} />
-          <p className="mt-10 max-w-2xl mx-auto text-xl md:text-2xl leading-relaxed italic text-aubergine/80">
-            {dict.home.heroLead}
-          </p>
-          <div className="mt-12 flex flex-col sm:flex-row gap-4 justify-center">
+          <Ornament className="text-gold mx-auto mt-12" width={240} />
+          <p className="lead mt-12 max-w-2xl mx-auto">{dict.home.heroLead}</p>
+          <div className="mt-14 flex flex-col sm:flex-row gap-4 justify-center">
             <Link
               href={`/${locale}/${dict.routes.assortment}`}
-              className="px-9 py-4 bg-burgundy text-cream-soft font-wordmark text-[0.78rem] tracking-[0.32em] hover:bg-burgundy-deep transition-colors"
+              className="px-10 py-4 bg-plum text-cream-soft font-wordmark text-[0.78rem] tracking-[0.36em] hover:bg-plum-deep transition-colors"
             >
               {dict.home.heroCtaPrimary}
             </Link>
             <Link
               href={`/${locale}/${dict.routes.brand}`}
-              className="px-9 py-4 border border-aubergine/40 text-aubergine font-wordmark text-[0.78rem] tracking-[0.32em] hover:border-burgundy hover:text-burgundy transition-colors"
+              className="px-10 py-4 border border-lilac-deep/40 text-lilac-deep font-wordmark text-[0.78rem] tracking-[0.36em] hover:border-lilac-deep hover:bg-lilac-deep hover:text-cream-soft transition-colors"
             >
               {dict.home.heroCtaSecondary}
             </Link>
@@ -70,26 +64,26 @@ export default async function HomePage({ params }: { params: Params }) {
       </section>
 
       {/* STORY */}
-      <section className="py-24 lg:py-32 bg-cream">
+      <section className="py-28 lg:py-36 bg-cream">
         <div className="mx-auto max-w-3xl px-6 lg:px-10">
           <SectionHeading
             eyebrow={dict.home.storyEyebrow}
             title={dict.home.storyTitle}
           />
-          <p className="mt-10 text-lg md:text-xl leading-relaxed text-aubergine/85 drop-cap text-justify">
+          <p className="prose-body drop-cap mt-12 mx-auto text-justify">
             {dict.home.storyBody}
           </p>
         </div>
       </section>
 
       {/* WINES PREVIEW */}
-      <section className="py-24 lg:py-32 bg-parchment-grain border-y border-taupe/40">
+      <section className="py-28 lg:py-36 bg-parchment-grain border-y border-taupe/40">
         <div className="mx-auto max-w-6xl px-6 lg:px-10">
           <SectionHeading
             eyebrow={dict.home.wines.eyebrow}
             title={dict.home.wines.title}
           />
-          <div className="mt-16 grid grid-cols-1 md:grid-cols-3 gap-10 lg:gap-14">
+          <div className="mt-20 grid grid-cols-1 md:grid-cols-3 gap-12 lg:gap-16">
             {wines.map((wine) => (
               <WineCard
                 key={wine.slug}
@@ -99,10 +93,10 @@ export default async function HomePage({ params }: { params: Params }) {
               />
             ))}
           </div>
-          <div className="mt-16 flex justify-center">
+          <div className="mt-20 flex justify-center">
             <Link
               href={`/${locale}/${dict.routes.assortment}`}
-              className="font-wordmark text-[0.78rem] tracking-[0.32em] text-burgundy border-b border-gold pb-1 hover:text-aubergine hover:border-aubergine transition-colors"
+              className="font-wordmark text-[0.78rem] tracking-[0.36em] text-lilac-deep border-b border-gold pb-1 hover:text-aubergine hover:border-aubergine transition-colors"
             >
               {dict.home.wines.ctaAll} →
             </Link>
@@ -111,42 +105,40 @@ export default async function HomePage({ params }: { params: Params }) {
       </section>
 
       {/* PRESS PREVIEW */}
-      <section className="py-24 lg:py-32 bg-cream">
+      <section className="py-28 lg:py-36 bg-cream">
         <div className="mx-auto max-w-4xl px-6 lg:px-10">
           <SectionHeading
             eyebrow={dict.home.pressEyebrow}
             title={dict.home.pressTitle}
           />
-          <div className="mt-14 space-y-10">
+          <div className="mt-16 space-y-12">
             {press.slice(0, 2).map((item) => (
               <article
                 key={item.url}
-                className="border-l-2 border-gold/60 pl-6 md:pl-8"
+                className="border-l-2 border-lilac-deep/60 pl-6 md:pl-10"
               >
                 <p className="eyebrow text-lilac-deep">
                   {item.outlet} · {item.date}
                 </p>
-                <h3 className="font-serif text-2xl md:text-3xl text-aubergine mt-2 leading-snug">
+                <h3 className="font-serif text-2xl md:text-[2rem] text-aubergine mt-3 leading-snug">
                   {item.title[locale]}
                 </h3>
-                <p className="mt-3 italic text-aubergine/75 leading-relaxed">
-                  {item.excerpt[locale]}
-                </p>
+                <p className="lead mt-3">{item.excerpt[locale]}</p>
                 <a
                   href={item.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-block mt-4 font-wordmark text-[0.72rem] tracking-[0.32em] text-burgundy hover:text-aubergine transition-colors"
+                  className="inline-block mt-5 font-wordmark text-[0.72rem] tracking-[0.36em] text-lilac-deep hover:text-aubergine transition-colors"
                 >
                   {dict.press.readCta} →
                 </a>
               </article>
             ))}
           </div>
-          <div className="mt-12 flex justify-center">
+          <div className="mt-14 flex justify-center">
             <Link
               href={`/${locale}/${dict.routes.press}`}
-              className="font-wordmark text-[0.78rem] tracking-[0.32em] text-burgundy border-b border-gold pb-1 hover:text-aubergine hover:border-aubergine transition-colors"
+              className="font-wordmark text-[0.78rem] tracking-[0.36em] text-lilac-deep border-b border-gold pb-1 hover:text-aubergine hover:border-aubergine transition-colors"
             >
               {dict.home.pressCta} →
             </Link>

@@ -39,7 +39,7 @@ export default async function PressPage({ params }: { params: Params }) {
                 href={item.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-block mt-4 font-wordmark text-[0.72rem] tracking-[0.32em] text-burgundy hover:text-aubergine transition-colors"
+                className="inline-block mt-4 font-wordmark text-[0.72rem] tracking-[0.36em] text-lilac-deep hover:text-aubergine transition-colors"
               >
                 {dict.press.readCta} →
               </a>

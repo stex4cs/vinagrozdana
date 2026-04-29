@@ -20,7 +20,7 @@ export default async function BrandPage({ params }: { params: Params }) {
             title={dict.brand.title}
             subtitle={dict.brand.subtitle}
           />
-          <div className="mt-14 space-y-6 text-lg md:text-xl leading-relaxed text-aubergine/85">
+          <div className="mt-14 mx-auto prose-body">
             {dict.brand.body.map((para, i) => (
               <p key={i} className={i === 0 ? "drop-cap text-justify" : "text-justify"}>
                 {para}
@@ -45,7 +45,7 @@ export default async function BrandPage({ params }: { params: Params }) {
                 key={i}
                 className="flex flex-col items-center text-center px-2"
               >
-                <span className="font-wordmark text-[0.78rem] tracking-[0.32em] text-burgundy">
+                <span className="font-wordmark text-[0.78rem] tracking-[0.36em] text-lilac-deep">
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <h3 className="font-serif text-2xl text-aubergine mt-3">

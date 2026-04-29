@@ -45,12 +45,10 @@ export default async function WinePage({ params }: { params: Params }) {
             <p className="eyebrow text-lilac-deep">
               {wine.kindLabel[locale]} · {wine.vintage}
             </p>
-            <h1 className="font-serif text-5xl md:text-7xl text-aubergine mt-3 leading-[1.05]">
-              {wine.name[locale]}
+            <h1 className="display-hero mt-4">
+              <em>{wine.name[locale]}</em>
             </h1>
-            <p className="italic text-aubergine/80 text-xl mt-4 max-w-md">
-              {wine.tagline[locale]}
-            </p>
+            <p className="lead mt-5 max-w-md">{wine.tagline[locale]}</p>
             <Ornament className="text-gold mt-8" width={180} />
 
             <dl className="mt-10 grid grid-cols-2 gap-y-5 gap-x-10 text-aubergine">
@@ -92,14 +90,14 @@ export default async function WinePage({ params }: { params: Params }) {
       </section>
 
       {/* BODY */}
-      <section className="bg-cream py-20 lg:py-28">
-        <div className="mx-auto max-w-3xl px-6 lg:px-10 space-y-6 text-lg md:text-xl leading-relaxed text-aubergine/85">
+      <section className="bg-cream py-24 lg:py-32">
+        <div className="mx-auto max-w-3xl px-6 lg:px-10 prose-body">
           {wine.body[locale].map((para, i) => (
             <p key={i} className={i === 0 ? "drop-cap text-justify" : "text-justify"}>
               {para}
             </p>
           ))}
-          <Ornament className="text-gold mx-auto mt-10 block" width={180} />
+          <Ornament className="text-gold mx-auto mt-12 block" width={180} />
         </div>
       </section>
 
@@ -135,7 +133,7 @@ export default async function WinePage({ params }: { params: Params }) {
                   <h3 className="font-serif text-2xl text-aubergine mt-1">
                     {other.name[locale]}
                   </h3>
-                  <span className="mt-3 inline-block font-wordmark text-[0.7rem] tracking-[0.32em] text-burgundy group-hover:text-aubergine transition-colors">
+                  <span className="mt-3 inline-block font-wordmark text-[0.7rem] tracking-[0.36em] text-lilac-deep group-hover:text-aubergine transition-colors">
                     {dict.assortment.learnMore} →
                   </span>
                 </div>

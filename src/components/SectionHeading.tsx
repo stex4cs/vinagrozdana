@@ -18,30 +18,22 @@ export function SectionHeading({
   const isCenter = align === "center";
   const titleColor = tone === "dark" ? "text-aubergine" : "text-cream-soft";
   const subColor =
-    tone === "dark" ? "text-aubergine/75" : "text-cream-soft/80";
+    tone === "dark" ? "text-aubergine/75" : "text-cream-soft/85";
   const ornamentColor = tone === "dark" ? "text-gold" : "text-gold-soft";
 
   return (
     <div
-      className={`flex flex-col gap-4 ${
+      className={`flex flex-col gap-5 ${
         isCenter ? "items-center text-center" : "items-start text-left"
       }`}
     >
       {eyebrow && <span className="eyebrow">{eyebrow}</span>}
-      <h2
-        className={`font-serif ${titleColor} text-3xl md:text-5xl leading-[1.1] tracking-tight max-w-3xl`}
-      >
+      <h2 className={`display-section max-w-3xl ${titleColor}`}>
         {title}
       </h2>
-      {isCenter && (
-        <Ornament className={ornamentColor} width={180} />
-      )}
+      {isCenter && <Ornament className={ornamentColor} width={180} />}
       {subtitle && (
-        <p
-          className={`max-w-2xl text-lg md:text-xl leading-relaxed italic ${subColor}`}
-        >
-          {subtitle}
-        </p>
+        <p className={`lead max-w-2xl ${subColor}`}>{subtitle}</p>
       )}
     </div>
   );

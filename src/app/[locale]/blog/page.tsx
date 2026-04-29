@@ -47,13 +47,13 @@ export default async function BlogPage({ params }: { params: Params }) {
                   <p className="eyebrow text-lilac-deep">
                     {dateFormatter.format(new Date(post.date))} · {post.author}
                   </p>
-                  <h3 className="font-serif text-3xl md:text-4xl text-aubergine mt-3 leading-tight group-hover:text-burgundy transition-colors">
+                  <h3 className="font-serif text-3xl md:text-4xl text-aubergine mt-3 leading-tight group-hover:text-lilac-deep transition-colors">
                     {post.title[locale]}
                   </h3>
                   <p className="mt-4 italic text-aubergine/75 text-lg leading-relaxed">
                     {post.excerpt[locale]}
                   </p>
-                  <span className="mt-5 inline-block font-wordmark text-[0.72rem] tracking-[0.32em] text-burgundy border-b border-gold pb-1 group-hover:text-aubergine group-hover:border-aubergine transition-colors">
+                  <span className="mt-5 inline-block font-wordmark text-[0.72rem] tracking-[0.36em] text-lilac-deep border-b border-gold pb-1 group-hover:text-aubergine group-hover:border-aubergine transition-colors">
                     {dict.blog.readCta} →
                   </span>
                 </div>
