@@ -1,0 +1,110 @@
+"use client";
+
+import Link from "next/link";
+import { useState } from "react";
+import { BrandMark } from "./BrandMark";
+import { LanguageSwitcher } from "./LanguageSwitcher";
+import type { Dictionary, Locale } from "@/lib/i18n";
+
+type Props = {
+  locale: Locale;
+  dict: Dictionary;
+};
+
+export function Header({ locale, dict }: Props) {
+  const [open, setOpen] = useState(false);
+
+  const links: { key: keyof Dictionary["nav"]; label: string; href: string }[] =
+    (
+      ["home", "founder", "brand", "assortment", "partners", "blog", "press", "contact"] as const
+    ).map((key) => ({
+      key,
+      label: dict.nav[key],
+      href:
+        dict.routes[key] === ""
+          ? `/${locale}`
+          : `/${locale}/${dict.routes[key]}`,
+    }));
+
+  return (
+    <header className="relative z-30 border-b border-taupe/40 bg-cream-soft/80 backdrop-blur-sm">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-6 px-6 py-5 lg:px-10">
+        <BrandMark locale={locale} size="sm" />
+
+        <nav className="hidden lg:flex items-center gap-7 text-[0.95rem]">
+          {links.map((link, i) => (
+            <span key={link.key} className="flex items-center gap-7">
+              <Link
+                href={link.href}
+                onClick={() => setOpen(false)}
+                className="text-aubergine/80 transition-colors hover:text-burgundy"
+              >
+                {link.label}
+              </Link>
+              {i < links.length - 1 && (
+                <span aria-hidden className="text-gold/60">·</span>
+              )}
+            </span>
+          ))}
+        </nav>
+
+        <div className="hidden lg:block">
+          <LanguageSwitcher locale={locale} />
+        </div>
+
+        <button
+          type="button"
+          aria-label="Menu"
+          aria-expanded={open}
+          onClick={() => setOpen((v) => !v)}
+          className="lg:hidden flex h-10 w-10 items-center justify-center rounded-full border border-taupe/60 text-aubergine"
+        >
+          <span className="sr-only">Menu</span>
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 20 20"
+            fill="none"
+            aria-hidden="true"
+          >
+            {open ? (
+              <path
+                d="M5 5 L 15 15 M15 5 L 5 15"
+                stroke="currentColor"
+                strokeWidth="1.4"
+                strokeLinecap="round"
+              />
+            ) : (
+              <>
+                <path d="M3 6 L 17 6" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
+                <path d="M3 10 L 17 10" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
+                <path d="M3 14 L 17 14" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
+              </>
+            )}
+          </svg>
+        </button>
+      </div>
+
+      {open && (
+        <div className="lg:hidden border-t border-taupe/40 bg-cream-soft px-6 py-6">
+          <ul className="flex flex-col gap-4 text-lg">
+            {links.map((link) => (
+              <li key={link.key}>
+                <Link
+                  href={link.href}
+                  onClick={() => setOpen(false)}
+                  className="text-aubergine hover:text-burgundy"
+                >
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-6 border-t border-taupe/40 pt-5">
+            <LanguageSwitcher locale={locale} />
+          </div>
+        </div>
+      )}
+    </header>
+  );
+}

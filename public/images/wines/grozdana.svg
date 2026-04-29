@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="bg3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e8b8b0"/>
+      <stop offset="1" stop-color="#c69188"/>
+    </linearGradient>
+    <linearGradient id="bottle3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e8a890"/>
+      <stop offset="0.5" stop-color="#f0bca8"/>
+      <stop offset="1" stop-color="#d49880"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="800" fill="url(#bg3)"/>
+  <g transform="translate(300, 400)">
+    <path d="M -55 -290 L -55 -240 Q -75 -220 -75 -180 L -75 240 Q -75 280 -25 280 L 25 280 Q 75 280 75 240 L 75 -180 Q 75 -220 55 -240 L 55 -290 Z" fill="url(#bottle3)" stroke="#b08d3a" stroke-width="0.8" opacity="0.95"/>
+    <rect x="-55" y="-290" width="110" height="50" fill="#faf3e3"/>
+    <!-- cream label with grape motif -->
+    <rect x="-65" y="-60" width="130" height="180" fill="#faf3e3" stroke="#b08d3a" stroke-width="1"/>
+    <!-- grape cluster icon -->
+    <g transform="translate(0,-25)" fill="#6b1a2c" opacity="0.85">
+      <circle cx="0" cy="0" r="3"/><circle cx="-6" cy="6" r="3"/><circle cx="6" cy="6" r="3"/><circle cx="-12" cy="12" r="3"/><circle cx="0" cy="12" r="3"/><circle cx="12" cy="12" r="3"/><circle cx="-6" cy="18" r="3"/><circle cx="6" cy="18" r="3"/><circle cx="0" cy="24" r="3"/>
+    </g>
+    <text x="0" y="70" text-anchor="middle" font-family="Georgia, serif" font-size="22" letter-spacing="3" fill="#3d2a44" font-weight="500">GROZDANA</text>
+    <line x1="-30" y1="85" x2="30" y2="85" stroke="#b08d3a" stroke-width="0.5"/>
+    <text x="0" y="105" text-anchor="middle" font-family="Georgia, serif" font-size="9" font-style="italic" fill="#3d2a44" opacity="0.75">roze vino · 2025.</text>
+  </g>
+  <text x="300" y="770" text-anchor="middle" font-family="Georgia, serif" font-size="11" letter-spacing="4" fill="#3d2a44" opacity="0.5">PLACEHOLDER · GROZDANA</text>
+</svg>

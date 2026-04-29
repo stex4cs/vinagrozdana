@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2a0a14"/>
+      <stop offset="1" stop-color="#4a0f1d"/>
+    </linearGradient>
+    <linearGradient id="bottle" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1a0710"/>
+      <stop offset="0.5" stop-color="#3d0a18"/>
+      <stop offset="1" stop-color="#1a0710"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="800" fill="url(#bg)"/>
+  <g opacity="0.08" fill="#d4b878">
+    <circle cx="80" cy="120" r="2"/><circle cx="200" cy="60" r="1.5"/><circle cx="450" cy="180" r="2"/><circle cx="540" cy="700" r="1.5"/><circle cx="120" cy="680" r="2"/>
+  </g>
+  <!-- bottle silhouette -->
+  <g transform="translate(300, 400)">
+    <path d="M -55 -290 L -55 -240 Q -75 -220 -75 -180 L -75 240 Q -75 280 -25 280 L 25 280 Q 75 280 75 240 L 75 -180 Q 75 -220 55 -240 L 55 -290 Z" fill="url(#bottle)" stroke="#b08d3a" stroke-width="0.8" opacity="0.95"/>
+    <!-- gold cap -->
+    <rect x="-55" y="-290" width="110" height="55" fill="#b08d3a"/>
+    <rect x="-55" y="-290" width="110" height="6" fill="#d4b878"/>
+    <!-- label -->
+    <rect x="-65" y="-60" width="130" height="180" fill="#5a0f1c" stroke="#b08d3a" stroke-width="1"/>
+    <text x="0" y="0" text-anchor="middle" font-family="Georgia, serif" font-size="22" letter-spacing="3" fill="#d4b878" font-weight="500">OSVETA</text>
+    <text x="0" y="26" text-anchor="middle" font-family="Georgia, serif" font-size="10" font-style="italic" fill="#d4b878" opacity="0.85">crveno vino</text>
+    <text x="0" y="100" text-anchor="middle" font-family="Georgia, serif" font-size="9" fill="#d4b878" opacity="0.7">2025.</text>
+    <!-- ornament line -->
+    <line x1="-30" y1="60" x2="30" y2="60" stroke="#d4b878" stroke-width="0.5" opacity="0.7"/>
+  </g>
+  <text x="300" y="770" text-anchor="middle" font-family="Georgia, serif" font-size="11" letter-spacing="4" fill="#b08d3a" opacity="0.6">PLACEHOLDER · OSVETA</text>
+</svg>

@@ -1,26 +1,147 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Brand palette — vintage aristocratic, lilac/cream base with wine accents */
+  --color-cream: #f4ead8;
+  --color-cream-soft: #faf3e3;
+  --color-parchment: #ebdfc8;
+  --color-lilac: #b9a4c9;
+  --color-lilac-deep: #6b4f7a;
+  --color-aubergine: #3d2a44;
+  --color-ink: #1f1424;
+  --color-burgundy: #6b1a2c;
+  --color-burgundy-deep: #4a0f1d;
+  --color-gold: #b08d3a;
+  --color-gold-soft: #d4b878;
+  --color-taupe: #c9b6a3;
+
+  --background: var(--color-cream-soft);
+  --foreground: var(--color-aubergine);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+
+  --color-cream: var(--color-cream);
+  --color-cream-soft: var(--color-cream-soft);
+  --color-parchment: var(--color-parchment);
+  --color-lilac: var(--color-lilac);
+  --color-lilac-deep: var(--color-lilac-deep);
+  --color-aubergine: var(--color-aubergine);
+  --color-ink: var(--color-ink);
+  --color-burgundy: var(--color-burgundy);
+  --color-burgundy-deep: var(--color-burgundy-deep);
+  --color-gold: var(--color-gold);
+  --color-gold-soft: var(--color-gold-soft);
+  --color-taupe: var(--color-taupe);
+
+  --font-serif: var(--font-cormorant);
+  --font-display: var(--font-marcellus);
+  --font-sans: var(--font-inter);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background: var(--background);
+  color: var(--foreground);
 }
 
 body {
+  font-family: var(--font-cormorant), Georgia, "Times New Roman", serif;
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  letter-spacing: 0.005em;
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-weight: 500;
+  letter-spacing: 0.005em;
+  color: var(--color-aubergine);
+}
+
+.font-wordmark {
+  font-family: var(--font-marcellus), Georgia, serif;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.eyebrow {
+  font-family: var(--font-marcellus), Georgia, serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--color-lilac-deep);
+}
+
+/* Subtle parchment paper texture used on hero / section backgrounds */
+.bg-parchment-grain {
+  background-color: var(--color-cream-soft);
+  background-image:
+    radial-gradient(rgba(107, 79, 122, 0.05) 1px, transparent 1px),
+    radial-gradient(rgba(107, 26, 44, 0.04) 1px, transparent 1px);
+  background-size: 22px 22px, 38px 38px;
+  background-position: 0 0, 11px 11px;
+}
+
+.bg-aubergine-grain {
+  background-color: var(--color-aubergine);
+  background-image:
+    radial-gradient(rgba(212, 184, 120, 0.08) 1px, transparent 1px),
+    radial-gradient(rgba(176, 141, 58, 0.05) 1px, transparent 1px);
+  background-size: 22px 22px, 38px 38px;
+  background-position: 0 0, 11px 11px;
+}
+
+/* Hairline gold rule used between sections */
+.rule-gold {
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    var(--color-gold) 20%,
+    var(--color-gold) 80%,
+    transparent
+  );
+}
+
+/* Decorative ornament: thin gold flourish typically wrapping a label */
+.ornament-flourish::before,
+.ornament-flourish::after {
+  content: "";
+  display: inline-block;
+  width: 2.5rem;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--color-gold));
+  vertical-align: middle;
+  margin: 0 0.9rem;
+}
+.ornament-flourish::after {
+  background: linear-gradient(to left, transparent, var(--color-gold));
+}
+
+/* Drop cap for editorial paragraphs */
+.drop-cap::first-letter {
+  font-family: var(--font-marcellus), Georgia, serif;
+  font-size: 3.4rem;
+  line-height: 1;
+  float: left;
+  margin: 0.25rem 0.65rem 0 0;
+  color: var(--color-burgundy);
+}
+
+/* Smooth fade-in for content blocks */
+@keyframes fade-rise {
+  from { opacity: 0; transform: translateY(0.75rem); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.fade-rise {
+  animation: fade-rise 0.7s ease-out both;
+}
+
+::selection {
+  background: var(--color-lilac);
+  color: var(--color-cream-soft);
 }
