@@ -13,6 +13,7 @@ export type Dictionary = {
     htmlLang: string;
     siteTitle: string;
     tagline: string;
+    chapterLabel: string;
   };
   nav: Record<RouteKey, string>;
   routes: Record<RouteKey, string>;
@@ -22,6 +23,7 @@ export type Dictionary = {
     heroLead: string;
     heroCtaPrimary: string;
     heroCtaSecondary: string;
+    scrollCue: string;
     storyEyebrow: string;
     storyTitle: string;
     storyBody: string;
@@ -29,6 +31,10 @@ export type Dictionary = {
     pressEyebrow: string;
     pressTitle: string;
     pressCta: string;
+    quote: string;
+    quoteAuthor: string;
+    marquee: string[];
+    contactInvite: string;
   };
   founder: {
     eyebrow: string;

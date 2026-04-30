@@ -32,3 +32,13 @@ export function localizedPath(locale: Locale, path: string): string {
   const trimmed = path.replace(/^\/+|\/+$/g, "");
   return trimmed ? `/${locale}/${trimmed}` : `/${locale}`;
 }
+
+/**
+ * Build a nav href from a route value. Anchor values (e.g. "#asortiman") are
+ * always anchored to the locale home so links work from any sub-page.
+ */
+export function navHref(locale: Locale, route: string): string {
+  if (route === "") return `/${locale}`;
+  if (route.startsWith("#")) return `/${locale}${route}`;
+  return `/${locale}/${route}`;
+}

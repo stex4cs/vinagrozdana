@@ -10,7 +10,7 @@ type Props = {
 };
 
 export function WineCard({ wine, locale, dict }: Props) {
-  const href = `/${locale}/${dict.routes.assortment}/${wine.slug}`;
+  const href = `/${locale}/asortiman/${wine.slug}`;
 
   return (
     <Link

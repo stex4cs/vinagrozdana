@@ -1,48 +1,67 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { BrandMark } from "./BrandMark";
 import { LanguageSwitcher } from "./LanguageSwitcher";
-import type { Dictionary, Locale } from "@/lib/i18n";
+import { navHref, type Dictionary, type Locale } from "@/lib/i18n";
 
 type Props = {
   locale: Locale;
   dict: Dictionary;
 };
 
+const navOrder = [
+  "home",
+  "founder",
+  "brand",
+  "assortment",
+  "partners",
+  "blog",
+  "press",
+  "contact",
+] as const;
+
 export function Header({ locale, dict }: Props) {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
-  const links: { key: keyof Dictionary["nav"]; label: string; href: string }[] =
-    (
-      ["home", "founder", "brand", "assortment", "partners", "blog", "press", "contact"] as const
-    ).map((key) => ({
-      key,
-      label: dict.nav[key],
-      href:
-        dict.routes[key] === ""
-          ? `/${locale}`
-          : `/${locale}/${dict.routes[key]}`,
-    }));
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  const links = navOrder.map((key) => ({
+    key,
+    label: dict.nav[key],
+    href: navHref(locale, dict.routes[key]),
+  }));
 
   return (
-    <header className="relative z-30 border-b border-taupe/40 bg-cream-soft/80 backdrop-blur-sm">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-6 px-6 py-5 lg:px-10">
+    <header
+      className={`sticky top-0 z-50 transition-all duration-300 ${
+        scrolled
+          ? "bg-cream-soft/92 backdrop-blur-md border-b border-taupe/40 shadow-[0_1px_0_rgba(110,63,138,0.05)]"
+          : "bg-cream-soft/0 border-b border-transparent"
+      }`}
+    >
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-6 px-6 py-4 lg:px-10">
         <BrandMark locale={locale} size="sm" />
 
-        <nav className="hidden lg:flex items-center gap-7 text-[0.95rem]">
+        <nav className="hidden lg:flex items-center gap-6 text-[0.92rem]">
           {links.map((link, i) => (
-            <span key={link.key} className="flex items-center gap-7">
+            <span key={link.key} className="flex items-center gap-6">
               <Link
                 href={link.href}
                 onClick={() => setOpen(false)}
-                className="text-aubergine/80 transition-colors hover:text-lilac-deep"
+                className="text-aubergine/85 transition-colors hover:text-lilac-deep"
               >
                 {link.label}
               </Link>
               {i < links.length - 1 && (
-                <span aria-hidden className="text-gold/60">·</span>
+                <span aria-hidden className="text-gold/60 text-xs">✦</span>
               )}
             </span>
           ))}

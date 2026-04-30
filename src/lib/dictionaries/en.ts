@@ -5,6 +5,7 @@ export const en: Dictionary = {
     htmlLang: "en",
     siteTitle: "Vina Grozdana",
     tagline: "Wine as poetry",
+    chapterLabel: "Chapter",
   },
   nav: {
     home: "Home",
@@ -18,13 +19,13 @@ export const en: Dictionary = {
   },
   routes: {
     home: "",
-    founder: "o-osnivacu",
-    brand: "o-brendu",
-    assortment: "asortiman",
-    partners: "partneri",
+    founder: "#osnivac",
+    brand: "#brend",
+    assortment: "#asortiman",
+    partners: "#partneri",
     blog: "blog",
-    press: "drugi-o-nama",
-    contact: "kontakt",
+    press: "#drugi-o-nama",
+    contact: "#kontakt",
   },
   home: {
     eyebrow: "Winery from Fruška Gora · Founded in 2025",
@@ -33,6 +34,7 @@ export const en: Dictionary = {
       "Vina Grozdana is the family story of Tamara Stojimirov — three wines inspired by her novels, born on the slopes of Fruška Gora.",
     heroCtaPrimary: "Discover our wines",
     heroCtaSecondary: "About the brand",
+    scrollCue: "Scroll",
     storyEyebrow: "Our story",
     storyTitle: "Three words, three wines, one bow to a gentler time.",
     storyBody:
@@ -45,6 +47,19 @@ export const en: Dictionary = {
     pressEyebrow: "Press",
     pressTitle: "What others have written about us",
     pressCta: "Read more",
+    quote:
+      "Every bottle is like every book — it is not written for everyone, only for those who know how to read it.",
+    quoteAuthor: "Tamara Stojimirov",
+    marquee: [
+      "Vina Grozdana",
+      "Fruška Gora",
+      "Established 2025",
+      "Osveta",
+      "Nije kraj",
+      "Grozdana",
+    ],
+    contactInvite:
+      "For orders, partnerships, or a visit to the winery — reach us on Instagram. A contact form is coming soon.",
   },
   founder: {
     eyebrow: "The Founder",

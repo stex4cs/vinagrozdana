@@ -114,7 +114,7 @@ export default async function WinePage({ params }: { params: Params }) {
             {otherWines.map((other) => (
               <Link
                 key={other.slug}
-                href={`/${locale}/${dict.routes.assortment}/${other.slug}`}
+                href={`/${locale}/asortiman/${other.slug}`}
                 className="group flex items-center gap-6 bg-cream/60 border border-taupe/40 p-5 hover:bg-cream transition-colors"
               >
                 <div className="relative w-24 h-32 flex-shrink-0 bg-parchment overflow-hidden border border-taupe/40">

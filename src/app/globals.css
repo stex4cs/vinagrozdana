@@ -55,6 +55,7 @@
 html {
   background: var(--background);
   color: var(--foreground);
+  scroll-behavior: smooth;
 }
 
 body {
@@ -77,10 +78,10 @@ h1, h2, h3, h4, h5, h6 {
   text-wrap: balance;
 }
 
-p {
-  text-wrap: pretty;
-  hyphens: auto;
-}
+p { text-wrap: pretty; hyphens: auto; }
+
+/* Section anchor offset for sticky header */
+section[id], div[id] { scroll-margin-top: 6rem; }
 
 /* ——— Display typography helpers ——— */
 
@@ -100,13 +101,12 @@ p {
   font-feature-settings: "kern" 1;
 }
 
-/* Hero / display title — fluid sizing, very tight leading, italic accents */
 .display-hero {
   font-family: var(--font-cormorant), Georgia, serif;
   font-weight: 400;
-  font-size: clamp(2.75rem, 6vw + 0.5rem, 6.5rem);
-  line-height: 0.98;
-  letter-spacing: -0.018em;
+  font-size: clamp(2.75rem, 6.5vw + 0.5rem, 7rem);
+  line-height: 0.96;
+  letter-spacing: -0.02em;
   color: var(--color-aubergine);
 }
 .display-hero em {
@@ -118,15 +118,25 @@ p {
 .display-section {
   font-family: var(--font-cormorant), Georgia, serif;
   font-weight: 500;
-  font-size: clamp(2rem, 3vw + 1rem, 3.5rem);
-  line-height: 1.05;
-  letter-spacing: -0.012em;
+  font-size: clamp(2.25rem, 3.5vw + 1rem, 4rem);
+  line-height: 1.04;
+  letter-spacing: -0.014em;
   color: var(--color-aubergine);
 }
 .display-section em {
   font-style: italic;
   font-weight: 400;
   color: var(--color-lilac-deep);
+}
+
+.display-quote {
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.6rem, 2.5vw + 0.7rem, 3rem);
+  line-height: 1.25;
+  letter-spacing: -0.005em;
+  color: var(--color-gold-soft);
 }
 
 .lead {
@@ -138,7 +148,6 @@ p {
   color: color-mix(in srgb, var(--color-aubergine) 80%, transparent);
 }
 
-/* Long-form prose body */
 .prose-body {
   font-size: 1.125rem;
   line-height: 1.75;
@@ -174,6 +183,15 @@ p {
     var(--color-cream-soft);
 }
 
+.bg-plum-grain {
+  background-color: var(--color-plum-deep);
+  background-image:
+    radial-gradient(rgba(216, 197, 224, 0.10) 1px, transparent 1px),
+    radial-gradient(rgba(212, 184, 120, 0.05) 1px, transparent 1px);
+  background-size: 22px 22px, 38px 38px;
+  background-position: 0 0, 11px 11px;
+}
+
 /* Hairline gold rule */
 .rule-gold {
   height: 1px;
@@ -186,7 +204,7 @@ p {
   );
 }
 
-/* Drop cap for editorial paragraphs */
+/* Drop cap */
 .drop-cap::first-letter {
   font-family: var(--font-marcellus), Georgia, serif;
   font-size: 3.6rem;
@@ -197,19 +215,142 @@ p {
   font-weight: 400;
 }
 
-/* Fade-in */
+/* ——— Reveal-on-scroll ——— */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(2rem);
+  transition:
+    opacity 0.95s cubic-bezier(0.2, 0.7, 0.2, 1) var(--reveal-delay, 0s),
+    transform 0.95s cubic-bezier(0.2, 0.7, 0.2, 1) var(--reveal-delay, 0s);
+  will-change: opacity, transform;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  html { scroll-behavior: auto; }
+}
+
+/* ——— Marquee ——— */
+
+.marquee {
+  overflow: hidden;
+  border-top: 1px solid color-mix(in srgb, var(--color-taupe) 60%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--color-taupe) 60%, transparent);
+  padding: 1.4rem 0;
+  position: relative;
+}
+.marquee-light {
+  background: var(--color-cream-soft);
+}
+.marquee-dark {
+  background: var(--color-aubergine);
+  border-color: color-mix(in srgb, var(--color-gold-soft) 30%, transparent);
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  white-space: nowrap;
+  animation: marquee var(--marquee-duration, 60s) linear infinite;
+}
+.marquee-set {
+  display: inline-flex;
+  align-items: center;
+}
+.marquee-item {
+  font-family: var(--font-marcellus), Georgia, serif;
+  font-size: 0.95rem;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  color: var(--color-lilac-deep);
+  display: inline-flex;
+  align-items: center;
+}
+.marquee-dark .marquee-item { color: var(--color-gold-soft); }
+.marquee-bullet {
+  display: inline-block;
+  margin: 0 2.2rem;
+  color: var(--color-gold);
+  font-size: 0.7rem;
+  letter-spacing: 0;
+}
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none; }
+}
+
+/* ——— Section chapter numeral as oversized backdrop ——— */
+.chapter-backdrop {
+  font-family: var(--font-marcellus), Georgia, serif;
+  font-size: clamp(8rem, 22vw, 22rem);
+  line-height: 0.85;
+  color: var(--color-lilac-deep);
+  opacity: 0.06;
+  letter-spacing: -0.03em;
+  pointer-events: none;
+  user-select: none;
+  position: absolute;
+  font-weight: 400;
+}
+.chapter-backdrop.is-light { color: var(--color-gold-soft); opacity: 0.07; }
+
+/* ——— Scroll indicator ——— */
+.scroll-cue {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--color-lilac-deep);
+}
+.scroll-cue-line {
+  width: 1px;
+  height: 3rem;
+  background: linear-gradient(to bottom, transparent, var(--color-lilac-deep));
+  animation: scroll-cue 2.6s ease-in-out infinite;
+  transform-origin: top;
+}
+@keyframes scroll-cue {
+  0%, 100% { transform: scaleY(0.4); opacity: 0.5; }
+  50%      { transform: scaleY(1);   opacity: 1;   }
+}
+
+/* ——— Wine panel layout helper ——— */
+.wine-panel {
+  position: relative;
+  isolation: isolate;
+}
+.wine-panel-meta dt {
+  font-family: var(--font-marcellus), Georgia, serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.36em;
+  text-transform: uppercase;
+  color: var(--color-lilac-deep);
+}
+.wine-panel-meta dd {
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-size: 1.25rem;
+  margin-top: 0.25rem;
+  color: var(--color-aubergine);
+}
+.wine-panel-dark .wine-panel-meta dt { color: var(--color-gold-soft); }
+.wine-panel-dark .wine-panel-meta dd { color: var(--color-cream-soft); }
+
 @keyframes fade-rise {
   from { opacity: 0; transform: translateY(0.75rem); }
   to   { opacity: 1; transform: translateY(0); }
 }
-.fade-rise { animation: fade-rise 0.7s ease-out both; }
+.fade-rise { animation: fade-rise 0.8s ease-out both; }
 
 ::selection {
   background: var(--color-lilac-deep);
   color: var(--color-cream-soft);
 }
 
-/* Link underline that grows on hover (used in body prose) */
 .link-elegant {
   background-image: linear-gradient(to right, var(--color-gold), var(--color-gold));
   background-position: 0 100%;
@@ -221,3 +362,46 @@ p {
   color: var(--color-lilac-deep);
   background-size: 100% 2px;
 }
+
+/* Subtle outlined button (used as ghost CTA) */
+.btn-ghost {
+  display: inline-block;
+  padding: 1rem 2.5rem;
+  border: 1px solid color-mix(in srgb, var(--color-lilac-deep) 50%, transparent);
+  color: var(--color-lilac-deep);
+  font-family: var(--font-marcellus), Georgia, serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.36em;
+  text-transform: uppercase;
+  transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+.btn-ghost:hover {
+  background: var(--color-lilac-deep);
+  color: var(--color-cream-soft);
+  border-color: var(--color-lilac-deep);
+}
+.btn-solid {
+  display: inline-block;
+  padding: 1rem 2.5rem;
+  background: var(--color-plum);
+  color: var(--color-cream-soft);
+  font-family: var(--font-marcellus), Georgia, serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.36em;
+  text-transform: uppercase;
+  transition: background 0.3s ease;
+}
+.btn-solid:hover { background: var(--color-plum-deep); }
+
+.btn-light {
+  display: inline-block;
+  padding: 1rem 2.5rem;
+  background: var(--color-gold-soft);
+  color: var(--color-aubergine);
+  font-family: var(--font-marcellus), Georgia, serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.36em;
+  text-transform: uppercase;
+  transition: background 0.3s ease;
+}
+.btn-light:hover { background: var(--color-gold); color: var(--color-cream-soft); }
