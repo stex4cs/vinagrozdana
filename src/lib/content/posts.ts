@@ -15,7 +15,7 @@ export const posts: Post[] = [
   {
     slug: "prva-berba-na-fruskoj-gori",
     date: "2025-09-21",
-    author: "Tamara Stojimirov",
+    author: "Tamara Stojmirov",
     cover:
       "https://images.unsplash.com/photo-1568213816046-0ee1c42bd559?auto=format&fit=crop&w=1600&q=80",
     coverAlt: {

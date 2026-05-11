@@ -1,8 +1,8 @@
 # Vina Grozdana
 
-Prezentacioni sajt porodične vinarije *Vina Grozdana* sa Fruške Gore.
+Prezentacioni sajt brenda *Vina Grozdana* sa Fruške Gore.
 
-- **Vlasnica / osnivač:** Tamara Stojimirov
+- **Vlasnica / osnivač:** Tamara Stojmirov
 - **Asortiman:** Osveta (crveno), Nije kraj (belo), Grozdana (roze)
 - **Stack:** Next.js 16 · React 19 · Tailwind CSS 4 · TypeScript
 - **Hosting:** Vercel

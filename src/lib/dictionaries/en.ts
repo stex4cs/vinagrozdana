@@ -28,17 +28,17 @@ export const en: Dictionary = {
     contact: "#kontakt",
   },
   home: {
-    eyebrow: "Winery from Fruška Gora · Founded in 2025",
+    eyebrow: "Wines from Fruška Gora · Founded in 2025",
     heroTitle: "Wine as poetry,\nmemory as root.",
     heroLead:
-      "Vina Grozdana is the family story of Tamara Stojimirov — three wines inspired by her novels, born on the slopes of Fruška Gora.",
+      "Vina Grozdana is the family story of Tamara Stojmirov — three wines inspired by her novels, born on the slopes of Fruška Gora.",
     heroCtaPrimary: "Discover our wines",
     heroCtaSecondary: "About the brand",
     scrollCue: "Scroll",
     storyEyebrow: "Our story",
     storyTitle: "Three words, three wines, one bow to a gentler time.",
     storyBody:
-      "From the pages of a novel into the body of a bottle. Each wine carries the title of one of Tamara Stojimirov's books and preserves its emotion — from the sharpness of revenge, through the tenderness of falling in love, to the quiet acknowledgment that this is not the end. We make them in small batches, on land that has cradled vines since antiquity.",
+      "From the pages of a novel into the body of a bottle. Each wine carries the title of one of Tamara Stojmirov's books and preserves its emotion — from the sharpness of revenge, through the tenderness of falling in love, to the quiet acknowledgment that this is not the end. We make them in small batches, on land that has cradled vines since antiquity.",
     wines: {
       eyebrow: "Our wines",
       title: "Three wines, three faces of one story",
@@ -49,7 +49,7 @@ export const en: Dictionary = {
     pressCta: "Read more",
     quote:
       "Every bottle is like every book — it is not written for everyone, only for those who know how to read it.",
-    quoteAuthor: "Tamara Stojimirov",
+    quoteAuthor: "Tamara Stojmirov",
     marquee: [
       "Vina Grozdana",
       "Fruška Gora",
@@ -59,22 +59,22 @@ export const en: Dictionary = {
       "Grozdana",
     ],
     contactInvite:
-      "For orders, partnerships, or a visit to the winery — reach us on Instagram. A contact form is coming soon.",
+      "For orders or partnerships — reach us on Instagram. A contact form is coming soon.",
   },
   founder: {
     eyebrow: "The Founder",
-    title: "Tamara Stojimirov",
+    title: "Tamara Stojmirov",
     subtitle: "Author, vintner, keeper of memories.",
     body: [
-      "Tamara Stojimirov is a Serbian author whose novels have left a quiet mark on contemporary sentimental prose. \"Kafa u šest nije kraj Grozdana\", \"Nije kraj\" and \"Osveta\" — titles that lived for years in the hands of readers, now live in glass as well.",
-      "She founded the winery in 2025 on the slopes of Fruška Gora, drawn by the wish to bring two loves together — the written word and the vine. Each wine is a dedication to a heroine, an emotion, a chapter.",
+      "Tamara Stojmirov is a Serbian author whose novels have left a quiet mark on contemporary sentimental prose. \"Kafa u šest nije kraj Grozdana\", \"Nije kraj\" and \"Osveta\" — titles that lived for years in the hands of readers, now live in glass as well.",
+      "She launched Vina Grozdana in 2025 on the slopes of Fruška Gora, drawn by the wish to bring two loves together — the written word and the vine. Each wine is a dedication to a heroine, an emotion, a chapter.",
       "\"Every bottle is like every book,\" Tamara says. \"It is not written for everyone — only for those who know how to read it.\"",
     ],
   },
   brand: {
     eyebrow: "The Brand",
     title: "Vina Grozdana",
-    subtitle: "A small winery, made of large stories.",
+    subtitle: "Three wines, made of large stories.",
     body: [
       "Vina Grozdana was born from the conviction that wine is more than a drink — it is the continuation of a conversation, a reminder of someone missed, a reason to sit and stay silent together.",
       "Our vines grow on Fruška Gora, the mountain that has been Serbia's wine cradle for centuries. Harvest is done by hand, in modest quantity, and every bottle is given patient care before it leaves the cellar.",
@@ -138,7 +138,7 @@ export const en: Dictionary = {
     eyebrow: "Contact",
     title: "Write to us",
     subtitle:
-      "For orders, partnerships or a visit to the winery — get in touch.",
+      "For orders or partnerships — get in touch.",
     instagramLabel: "Follow us",
     locationLabel: "Location",
     locationValue: "Fruška Gora, Serbia",
@@ -147,7 +147,7 @@ export const en: Dictionary = {
   },
   footer: {
     rights: "All rights reserved.",
-    builtBy: "Vina Grozdana — a family winery from Fruška Gora.",
+    builtBy: "Vina Grozdana — a family brand from Fruška Gora.",
     quickLinks: "Quick links",
     follow: "Follow us",
     legal: "Legal",

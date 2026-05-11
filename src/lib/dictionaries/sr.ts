@@ -28,17 +28,17 @@ export const sr: Dictionary = {
     contact: "#kontakt",
   },
   home: {
-    eyebrow: "Vinarija sa Fruške Gore · Osnovana 2025.",
+    eyebrow: "Vina sa Fruške Gore · Osnovana 2025.",
     heroTitle: "Vino kao poezija,\nsećanje kao koren.",
     heroLead:
-      "Vina Grozdana su porodična priča Tamare Stojimirov — tri vina nadahnuta njenim romanima, rođena na obroncima Fruške Gore.",
+      "Vina Grozdana su porodična priča Tamare Stojmirov — tri vina nadahnuta njenim romanima, rođena na obroncima Fruške Gore.",
     heroCtaPrimary: "Upoznajte asortiman",
     heroCtaSecondary: "O brendu",
     scrollCue: "Pomerite niže",
     storyEyebrow: "Naša priča",
     storyTitle: "Tri reči, tri vina, jedan naklon prošlom vremenu.",
     storyBody:
-      "Iz korica romana u staklo flaše. Svako vino nosi ime jednog dela Tamare Stojimirov i čuva njegovu emociju — od oštrine osvete, preko nežnosti zaljubljivanja, do mirnog priznanja da nije kraj. Pravimo ih u malim serijama, na zemlji koja od pamtiveka rađa lozu.",
+      "Iz korica romana u staklo flaše. Svako vino nosi ime jednog dela Tamare Stojmirov i čuva njegovu emociju — od oštrine osvete, preko nežnosti zaljubljivanja, do mirnog priznanja da nije kraj. Pravimo ih u malim serijama, na zemlji koja od pamtiveka rađa lozu.",
     wines: {
       eyebrow: "Asortiman",
       title: "Tri vina, tri lica jedne priče",
@@ -49,7 +49,7 @@ export const sr: Dictionary = {
     pressCta: "Pročitajte više",
     quote:
       "Svaka flaša je kao i svaka knjiga — nije pisana za sve, već za onoga ko zna da je pročita.",
-    quoteAuthor: "Tamara Stojimirov",
+    quoteAuthor: "Tamara Stojmirov",
     marquee: [
       "Vina Grozdana",
       "Fruška Gora",
@@ -59,22 +59,22 @@ export const sr: Dictionary = {
       "Grozdana",
     ],
     contactInvite:
-      "Za narudžbine, posetu vinariji ili saradnju — pišite nam preko Instagrama. Forma za poruke uskoro.",
+      "Za narudžbine ili saradnju — pišite nam preko Instagrama. Forma za poruke uskoro.",
   },
   founder: {
     eyebrow: "O osnivaču",
-    title: "Tamara Stojimirov",
+    title: "Tamara Stojmirov",
     subtitle: "Spisateljica, vinogradar, čuvar uspomena.",
     body: [
-      "Tamara Stojimirov je književnica čiji su romani ostavili trag u srpskoj sentimentalnoj prozi. „Kafa u šest nije kraj Grozdana”, „Nije kraj” i „Osveta” — naslovi koji su godinama živeli u rukama čitalaca, danas žive i u staklu.",
-      "Vinariju je osnovala 2025. godine, na obroncima Fruške Gore, sa željom da spoji dve ljubavi — pisanu reč i lozu. Svako vino je posveta jednoj junakinji, jednoj emociji, jednom poglavlju.",
+      "Tamara Stojmirov je književnica čiji su romani ostavili trag u srpskoj sentimentalnoj prozi. „Kafa u šest nije kraj Grozdana”, „Nije kraj” i „Osveta” — naslovi koji su godinama živeli u rukama čitalaca, danas žive i u staklu.",
+      "Vina Grozdana je pokrenula 2025. godine, na obroncima Fruške Gore, sa željom da spoji dve ljubavi — pisanu reč i lozu. Svako vino je posveta jednoj junakinji, jednoj emociji, jednom poglavlju.",
       "„Svaka flaša je kao i svaka knjiga”, kaže Tamara, „nije pisana za sve, već za onoga ko zna da je pročita.”",
     ],
   },
   brand: {
     eyebrow: "O brendu",
     title: "Vina Grozdana",
-    subtitle: "Mala vinarija, velike priče.",
+    subtitle: "Tri vina, velike priče.",
     body: [
       "Vina Grozdana su nastala iz uverenja da vino nije samo piće — ono je nastavak razgovora, podsećanje na nekog ko nedostaje, izgovor da se sedne i ćuti zajedno.",
       "Naša loza raste na Fruškoj Gori, planini koja je vekovima bila vinska kolevka Srbije. Berbu obavljamo ručno, u malim količinama, a svaka flaša prolazi kroz pažljivu negu pre nego što napusti podrum.",
@@ -138,7 +138,7 @@ export const sr: Dictionary = {
     eyebrow: "Kontakt",
     title: "Pišite nam",
     subtitle:
-      "Za narudžbine, saradnju ili posetu vinariji — javite se.",
+      "Za narudžbine ili saradnju — javite se.",
     instagramLabel: "Pratite nas",
     locationLabel: "Lokacija",
     locationValue: "Fruška Gora, Srbija",
@@ -147,7 +147,7 @@ export const sr: Dictionary = {
   },
   footer: {
     rights: "Sva prava zadržana.",
-    builtBy: "Vina Grozdana — porodična vinarija sa Fruške Gore.",
+    builtBy: "Vina Grozdana — porodični brend sa Fruške Gore.",
     quickLinks: "Kratki linkovi",
     follow: "Pratite nas",
     legal: "Pravne informacije",

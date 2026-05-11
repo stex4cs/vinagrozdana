@@ -31,14 +31,14 @@ export const metadata: Metadata = {
     template: "%s · Vina Grozdana",
   },
   description:
-    "Vina Grozdana — porodična vinarija sa Fruške Gore. Tri vina nadahnuta proznim svetom Tamare Stojimirov: Osveta, Nije kraj i Grozdana.",
+    "Vina Grozdana — porodični brend sa Fruške Gore. Tri vina nadahnuta proznim svetom Tamare Stojmirov: Osveta, Nije kraj i Grozdana.",
   applicationName: "Vina Grozdana",
-  authors: [{ name: "Tamara Stojimirov" }],
+  authors: [{ name: "Tamara Stojmirov" }],
   creator: "Vina Grozdana",
   keywords: [
     "Vina Grozdana",
-    "vinarija Fruška Gora",
-    "Tamara Stojimirov",
+    "Vina Grozdana Fruška Gora",
+    "Tamara Stojmirov",
     "Osveta vino",
     "Nije kraj vino",
     "Grozdana vino",
@@ -50,7 +50,7 @@ export const metadata: Metadata = {
     siteName: "Vina Grozdana",
     title: "Vina Grozdana — Vino kao poezija",
     description:
-      "Tri vina sa Fruške Gore nadahnuta romanima Tamare Stojimirov: Osveta, Nije kraj i Grozdana.",
+      "Tri vina sa Fruške Gore nadahnuta romanima Tamare Stojmirov: Osveta, Nije kraj i Grozdana.",
   },
 };
 

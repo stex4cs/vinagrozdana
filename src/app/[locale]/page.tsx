@@ -369,7 +369,7 @@ export default async function HomePage({ params }: { params: Params }) {
               <p className="mt-3 font-serif text-3xl text-cream-soft">
                 {dict.contact.locationValue}
               </p>
-              <p className="mt-3 italic text-cream-soft/70">Vinarija</p>
+              <p className="mt-3 italic text-cream-soft/70">Sedište</p>
             </div>
           </Reveal>
 

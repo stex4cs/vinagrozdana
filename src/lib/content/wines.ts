@@ -40,8 +40,8 @@ export const wines: Wine[] = [
       en: "Roasted game, aged cheeses, dark chocolate.",
     },
     inspiredBy: {
-      sr: "Po romanu „Osveta” Tamare Stojimirov.",
-      en: "Inspired by the novel \"Osveta\" by Tamara Stojimirov.",
+      sr: "Po romanu „Osveta” Tamare Stojmirov.",
+      en: "Inspired by the novel \"Osveta\" by Tamara Stojmirov.",
     },
     body: {
       sr: [
@@ -75,8 +75,8 @@ export const wines: Wine[] = [
       en: "Grilled fish, young goat cheeses, light pastas.",
     },
     inspiredBy: {
-      sr: "Po romanu „Nije kraj” Tamare Stojimirov.",
-      en: "Inspired by the novel \"Nije kraj\" by Tamara Stojimirov.",
+      sr: "Po romanu „Nije kraj” Tamare Stojmirov.",
+      en: "Inspired by the novel \"Nije kraj\" by Tamara Stojmirov.",
     },
     body: {
       sr: [
