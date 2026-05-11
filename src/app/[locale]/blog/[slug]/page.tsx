@@ -4,6 +4,8 @@ import { notFound } from "next/navigation";
 import { getDictionary, isLocale, locales, type Locale } from "@/lib/i18n";
 import { posts, getPost } from "@/lib/content/posts";
 import { Ornament } from "@/components/Ornament";
+import { Reveal } from "@/components/Reveal";
+import { SplitText } from "@/components/SplitText";
 
 type Params = Promise<{ locale: string; slug: string }>;
 
@@ -28,49 +30,58 @@ export default async function PostPage({ params }: { params: Params }) {
   );
 
   return (
-    <article className="bg-cream">
+    <article className="bg-cream overflow-hidden">
       <header className="bg-parchment-grain border-b border-taupe/40">
-        <div className="mx-auto max-w-3xl px-6 lg:px-10 pt-16 pb-12 text-center">
-          <p className="eyebrow text-lilac-deep">
-            {dict.blog.publishedOn} {dateFormatter.format(new Date(post.date))} ·{" "}
-            {dict.blog.by} {post.author}
-          </p>
-          <h1 className="font-serif text-4xl md:text-6xl text-aubergine mt-5 leading-[1.1]">
-            {post.title[locale]}
-          </h1>
-          <Ornament className="text-gold mx-auto mt-8" width={180} />
+        <div className="mx-auto max-w-3xl px-6 lg:px-10 pt-20 pb-12 text-center">
+          <Reveal>
+            <p className="eyebrow text-lilac-deep">
+              {dict.blog.publishedOn} {dateFormatter.format(new Date(post.date))} ·{" "}
+              {dict.blog.by} {post.author}
+            </p>
+            <h1 className="font-serif text-4xl md:text-6xl text-aubergine mt-5 leading-[1.1]">
+              <SplitText as="span" text={post.title[locale]} stagger={80} />
+            </h1>
+            <Ornament className="text-gold mx-auto mt-10" width={180} />
+          </Reveal>
         </div>
-        <div className="mx-auto max-w-4xl px-6 lg:px-10 pb-12">
-          <div className="relative aspect-[16/9] overflow-hidden border border-taupe/40 bg-parchment">
-            <Image
-              src={post.cover}
-              alt={post.coverAlt[locale]}
-              fill
-              priority
-              sizes="(min-width: 1024px) 60vw, 90vw"
-              className="object-cover"
-            />
-          </div>
+        <div className="mx-auto max-w-4xl px-6 lg:px-10 pb-16">
+          <Reveal delay={140}>
+            <div
+              className="relative aspect-[16/9] overflow-hidden border border-taupe/40 bg-parchment"
+              style={{ viewTransitionName: `post-${post.slug}` }}
+            >
+              <Image
+                src={post.cover}
+                alt={post.coverAlt[locale]}
+                fill
+                priority
+                sizes="(min-width: 1024px) 60vw, 90vw"
+                className="object-cover"
+              />
+              <div className="absolute inset-0 ring-1 ring-inset ring-gold/15 pointer-events-none" />
+            </div>
+          </Reveal>
         </div>
       </header>
 
       <div className="mx-auto max-w-3xl px-6 lg:px-10 py-20 lg:py-24">
-        <div className="prose-body">
+        <Reveal className="prose-body" delay={120}>
           {post.body[locale].map((para, i) => (
             <p key={i} className={i === 0 ? "drop-cap text-justify" : "text-justify"}>
               {para}
             </p>
           ))}
-        </div>
+          <Ornament className="text-gold mx-auto mt-12 block" width={180} />
+        </Reveal>
 
-        <div className="mt-16 flex justify-center">
+        <Reveal className="mt-16 flex justify-center" delay={250}>
           <Link
             href={`/${locale}/${dict.routes.blog}`}
             className="font-wordmark text-[0.78rem] tracking-[0.36em] text-lilac-deep border-b border-gold pb-1 hover:text-aubergine hover:border-aubergine transition-colors"
           >
             ← {dict.blog.backCta}
           </Link>
-        </div>
+        </Reveal>
       </div>
     </article>
   );

@@ -9,9 +9,10 @@ type Props = {
   dark?: boolean;
   sizes?: string;
   priority?: boolean;
+  vtName?: string;
 };
 
-export function WineBottle({ src, alt, dark = false, sizes, priority = false }: Props) {
+export function WineBottle({ src, alt, dark = false, sizes, priority = false, vtName }: Props) {
   const frameRef = useRef<HTMLDivElement | null>(null);
   const [reduced, setReduced] = useState(false);
   const [tilt, setTilt] = useState<{ x: number; y: number; gx: number; gy: number; active: boolean }>({
@@ -102,6 +103,7 @@ export function WineBottle({ src, alt, dark = false, sizes, priority = false }: 
     "--glow-x": `${tilt.gx}%`,
     "--glow-y": `${tilt.gy}%`,
     "--parallax-y": `${parallax}px`,
+    ...(vtName ? { viewTransitionName: vtName } : {}),
   } as CSSProperties;
 
   return (

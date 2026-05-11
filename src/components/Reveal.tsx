@@ -6,7 +6,7 @@ type Props = {
   children: React.ReactNode;
   delay?: number;
   className?: string;
-  as?: "div" | "section" | "article" | "header" | "aside";
+  as?: "div" | "section" | "article" | "header" | "aside" | "li";
   amount?: number;
 };
 

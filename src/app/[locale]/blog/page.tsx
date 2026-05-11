@@ -3,7 +3,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getDictionary, isLocale, type Locale } from "@/lib/i18n";
 import { posts } from "@/lib/content/posts";
-import { SectionHeading } from "@/components/SectionHeading";
+import { Ornament } from "@/components/Ornament";
+import { Reveal } from "@/components/Reveal";
+import { SplitText } from "@/components/SplitText";
+import { ViewTransitionLink } from "@/components/ViewTransitionLink";
 
 type Params = Promise<{ locale: string }>;
 
@@ -19,29 +22,36 @@ export default async function BlogPage({ params }: { params: Params }) {
   );
 
   return (
-    <section className="bg-cream py-20 lg:py-28">
+    <section className="bg-cream py-20 lg:py-28 overflow-hidden">
       <div className="mx-auto max-w-5xl px-6 lg:px-10">
-        <SectionHeading
-          eyebrow={dict.blog.eyebrow}
-          title={dict.blog.title}
-          subtitle={dict.blog.subtitle}
-        />
+        <Reveal className="flex flex-col items-center text-center">
+          <span className="eyebrow">{dict.blog.eyebrow}</span>
+          <h1 className="display-section mt-3">
+            <SplitText as="span" text={dict.blog.title} stagger={80} />
+          </h1>
+          <p className="lead mt-5 max-w-2xl">{dict.blog.subtitle}</p>
+          <Ornament className="text-gold mt-8" width={180} />
+        </Reveal>
 
-        <ul className="mt-16 space-y-14">
-          {posts.map((post) => (
-            <li key={post.slug}>
-              <Link
+        <ul className="mt-20 space-y-16">
+          {posts.map((post, i) => (
+            <Reveal as="li" key={post.slug} delay={i * 120}>
+              <ViewTransitionLink
                 href={`/${locale}/${dict.routes.blog}/${post.slug}`}
                 className="group grid grid-cols-1 md:grid-cols-5 gap-8 lg:gap-12 items-center"
               >
-                <div className="relative aspect-[4/3] md:col-span-2 overflow-hidden border border-taupe/40 bg-parchment">
+                <div
+                  className="relative aspect-[4/3] md:col-span-2 overflow-hidden border border-taupe/40 bg-parchment"
+                  style={{ viewTransitionName: `post-${post.slug}` }}
+                >
                   <Image
                     src={post.cover}
                     alt={post.coverAlt[locale]}
                     fill
                     sizes="(min-width: 768px) 40vw, 90vw"
-                    className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                    className="object-cover transition-transform duration-[1100ms] ease-[cubic-bezier(.2,.7,.2,1)] group-hover:scale-[1.04]"
                   />
+                  <div className="absolute inset-0 ring-1 ring-inset ring-gold/15 pointer-events-none" />
                 </div>
                 <div className="md:col-span-3">
                   <p className="eyebrow text-lilac-deep">
@@ -57,8 +67,8 @@ export default async function BlogPage({ params }: { params: Params }) {
                     {dict.blog.readCta} →
                   </span>
                 </div>
-              </Link>
-            </li>
+              </ViewTransitionLink>
+            </Reveal>
           ))}
         </ul>
       </div>

@@ -11,6 +11,8 @@ import { Reveal } from "@/components/Reveal";
 import { ChapterMark, ChapterBackdrop } from "@/components/Chapter";
 import { SplitText } from "@/components/SplitText";
 import { WineBottle } from "@/components/WineBottle";
+import { HeroAtmosphere } from "@/components/HeroAtmosphere";
+import { ViewTransitionLink } from "@/components/ViewTransitionLink";
 
 type Params = Promise<{ locale: string }>;
 
@@ -30,21 +32,22 @@ export default async function HomePage({ params }: { params: Params }) {
         id="pocetak"
         className="relative overflow-hidden bg-lilac-veil min-h-[88svh] flex items-center"
       >
-        <CornerOrnament className="absolute top-6 left-6 text-gold/60" size={120} />
+        <HeroAtmosphere />
+        <CornerOrnament className="absolute top-6 left-6 text-gold/60 z-10" size={120} />
         <CornerOrnament
-          className="absolute top-6 right-6 text-gold/60 -scale-x-100"
+          className="absolute top-6 right-6 text-gold/60 -scale-x-100 z-10"
           size={120}
         />
         <CornerOrnament
-          className="absolute bottom-8 left-6 text-gold/60 -scale-y-100"
+          className="absolute bottom-8 left-6 text-gold/60 -scale-y-100 z-10"
           size={120}
         />
         <CornerOrnament
-          className="absolute bottom-8 right-6 text-gold/60 -scale-100"
+          className="absolute bottom-8 right-6 text-gold/60 -scale-100 z-10"
           size={120}
         />
 
-        <div className="relative mx-auto max-w-5xl px-6 lg:px-10 py-24 lg:py-28 text-center fade-rise">
+        <div className="relative z-10 mx-auto max-w-5xl px-6 lg:px-10 py-24 lg:py-28 text-center fade-rise">
           <p className="eyebrow">{dict.home.eyebrow}</p>
           <h1 className="display-hero mt-8">
             {heroLines.map((line, i) => {
@@ -453,6 +456,7 @@ function WinePanel({
             alt={wine.name[locale]}
             dark={isDark}
             sizes="(min-width: 768px) 45vw, 90vw"
+            vtName={`wine-${wine.slug}`}
           />
 
 
@@ -504,12 +508,12 @@ function WinePanel({
             </p>
 
             <div className="mt-8">
-              <Link
+              <ViewTransitionLink
                 href={`/${locale}/asortiman/${wine.slug}`}
                 className={`font-wordmark text-[0.78rem] tracking-[0.42em] ${linkColor} border-b border-gold pb-1 transition-colors`}
               >
                 {dict.assortment.learnMore} →
-              </Link>
+              </ViewTransitionLink>
             </div>
           </Reveal>
         </div>
