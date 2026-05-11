@@ -8,15 +8,25 @@ type Props = {
 
 export function ChapterMark({ n, label, className = "" }: Props) {
   const numeral = numerals[n - 1] ?? String(n);
+  const text = `${label} ${numeral}`;
+  const chars = Array.from(text);
   return (
     <span
-      className={`font-wordmark text-[0.74rem] tracking-[0.42em] text-gold inline-flex items-center gap-3 ${className}`}
+      className={`chapter-mark font-wordmark text-[0.74rem] tracking-[0.42em] text-gold inline-flex items-center gap-3 ${className}`}
     >
-      <span aria-hidden="true" className="opacity-60">—</span>
-      <span>
-        {label} {numeral}
+      <span aria-hidden="true" className="chapter-mark-rule" />
+      <span className="chapter-mark-text">
+        {chars.map((ch, i) => (
+          <span
+            key={i}
+            className="chapter-mark-char"
+            style={{ ["--char-i" as string]: i }}
+          >
+            {ch === " " ? " " : ch}
+          </span>
+        ))}
       </span>
-      <span aria-hidden="true" className="opacity-60">—</span>
+      <span aria-hidden="true" className="chapter-mark-rule" />
     </span>
   );
 }

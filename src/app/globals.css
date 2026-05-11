@@ -109,7 +109,8 @@ section[id], div[id] { scroll-margin-top: 6rem; }
   letter-spacing: -0.02em;
   color: var(--color-aubergine);
 }
-.display-hero em {
+.display-hero em,
+.display-hero-italic {
   font-style: italic;
   font-weight: 400;
   color: var(--color-lilac-deep);
@@ -123,7 +124,8 @@ section[id], div[id] { scroll-margin-top: 6rem; }
   letter-spacing: -0.014em;
   color: var(--color-aubergine);
 }
-.display-section em {
+.display-section em,
+.display-section-italic {
   font-style: italic;
   font-weight: 400;
   color: var(--color-lilac-deep);
@@ -296,8 +298,261 @@ section[id], div[id] { scroll-margin-top: 6rem; }
   user-select: none;
   position: absolute;
   font-weight: 400;
+  animation: chapter-drift 16s ease-in-out infinite alternate;
 }
 .chapter-backdrop.is-light { color: var(--color-gold-soft); opacity: 0.07; }
+@keyframes chapter-drift {
+  from { transform: translateY(0); }
+  to   { transform: translateY(-14px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .chapter-backdrop { animation: none; }
+}
+
+/* ——— Chapter mark (the small "POGLAVLJE I" line) ——— */
+.chapter-mark {
+  align-items: center;
+}
+.chapter-mark-text {
+  display: inline-flex;
+}
+.chapter-mark-char {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(0.45rem);
+  transition:
+    opacity 0.55s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 0.55s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: calc(var(--char-i, 0) * 38ms + 220ms);
+  white-space: pre;
+}
+.chapter-mark-rule {
+  display: inline-block;
+  width: 0;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.55;
+  transition: width 0.9s cubic-bezier(0.5, 0, 0.3, 1) 0.05s;
+}
+.reveal.is-visible .chapter-mark-char,
+.fade-rise .chapter-mark-char {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal.is-visible .chapter-mark-rule,
+.fade-rise .chapter-mark-rule {
+  width: 1.8rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  .chapter-mark-char { opacity: 1; transform: none; transition: none; }
+  .chapter-mark-rule { width: 1.8rem; transition: none; }
+}
+
+/* ——— Ornament stroke-draw animations ——— */
+.ornament-stroke,
+.corner-stroke {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+.ornament-dot,
+.corner-dot {
+  opacity: 1;
+  transform-origin: center;
+  transform-box: fill-box;
+}
+.reveal .ornament-stroke,
+.reveal .corner-stroke,
+.fade-rise .ornament-stroke,
+.fade-rise .corner-stroke {
+  stroke-dashoffset: 1;
+}
+.reveal .ornament-dot,
+.reveal .corner-dot,
+.fade-rise .ornament-dot,
+.fade-rise .corner-dot {
+  opacity: 0;
+  transform: scale(0.5);
+}
+.reveal.is-visible .ornament-stroke-1,
+.reveal.is-visible .ornament-stroke-2,
+.fade-rise .ornament-stroke-1,
+.fade-rise .ornament-stroke-2 {
+  animation: ornament-draw 1.4s cubic-bezier(0.5, 0, 0.3, 1) 0.25s forwards;
+}
+.reveal.is-visible .ornament-stroke-3,
+.fade-rise .ornament-stroke-3 {
+  animation: ornament-draw 1s cubic-bezier(0.5, 0, 0.3, 1) 0.65s forwards;
+}
+.reveal.is-visible .corner-stroke-1,
+.fade-rise .corner-stroke-1 {
+  animation: ornament-draw 1.2s cubic-bezier(0.5, 0, 0.3, 1) 0.2s forwards;
+}
+.reveal.is-visible .corner-stroke-2,
+.fade-rise .corner-stroke-2 {
+  animation: ornament-draw 1s cubic-bezier(0.5, 0, 0.3, 1) 0.55s forwards;
+}
+.reveal.is-visible .corner-stroke-3,
+.fade-rise .corner-stroke-3 {
+  animation: ornament-draw 1.1s cubic-bezier(0.5, 0, 0.3, 1) 0.85s forwards;
+}
+.reveal.is-visible .ornament-dot-1,
+.reveal.is-visible .corner-dot-1,
+.fade-rise .ornament-dot-1,
+.fade-rise .corner-dot-1 {
+  animation: ornament-pop 0.75s cubic-bezier(0.34, 1.56, 0.64, 1) 1.25s forwards;
+}
+.reveal.is-visible .ornament-dot-2,
+.reveal.is-visible .corner-dot-2,
+.fade-rise .ornament-dot-2,
+.fade-rise .corner-dot-2 {
+  animation: ornament-pop 0.75s cubic-bezier(0.34, 1.56, 0.64, 1) 1.4s forwards;
+}
+.reveal.is-visible .ornament-dot-3,
+.fade-rise .ornament-dot-3 {
+  animation: ornament-pop 0.75s cubic-bezier(0.34, 1.56, 0.64, 1) 1.55s forwards;
+}
+@keyframes ornament-draw {
+  to { stroke-dashoffset: 0; }
+}
+@keyframes ornament-pop {
+  to { opacity: 1; transform: scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal .ornament-stroke,
+  .reveal .corner-stroke,
+  .fade-rise .ornament-stroke,
+  .fade-rise .corner-stroke { stroke-dashoffset: 0; animation: none; }
+  .reveal .ornament-dot,
+  .reveal .corner-dot,
+  .fade-rise .ornament-dot,
+  .fade-rise .corner-dot { opacity: 1; transform: none; animation: none; }
+}
+
+/* ——— Split text (word-by-word reveal) ——— */
+.split-word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  line-height: inherit;
+}
+.split-word-inner {
+  display: inline-block;
+  transform: translateY(110%);
+  opacity: 0;
+  transition:
+    transform 1.05s cubic-bezier(0.2, 0.7, 0.2, 1) var(--word-delay, 0ms),
+    opacity 1.05s cubic-bezier(0.2, 0.7, 0.2, 1) var(--word-delay, 0ms);
+  will-change: transform, opacity;
+}
+.split-text.is-visible .split-word-inner {
+  transform: translateY(0);
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .split-word-inner { transform: none; opacity: 1; transition: none; }
+}
+
+/* ——— Wine bottle frame (3D tilt + parallax + glow) ——— */
+.bottle-frame {
+  position: relative;
+  perspective: 1400px;
+  opacity: 0;
+  transform: translateY(2.25rem);
+  transition:
+    opacity 1.1s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 1.1s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.bottle-frame.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.bottle-frame-inner {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transform-style: preserve-3d;
+  transition: transform 0.85s cubic-bezier(0.2, 0.7, 0.2, 1);
+  will-change: transform;
+}
+.bottle-frame.is-tilting .bottle-frame-inner {
+  transition: transform 0.18s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.bottle-frame-media {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--color-taupe) 70%, transparent);
+  box-shadow:
+    0 30px 60px -28px rgba(43, 24, 56, 0.45),
+    0 10px 20px -12px rgba(43, 24, 56, 0.25);
+  background: var(--color-parchment);
+  transform: translateZ(0);
+}
+.bottle-frame.is-dark .bottle-frame-media {
+  border-color: color-mix(in srgb, var(--color-gold-soft) 30%, transparent);
+  box-shadow:
+    0 30px 60px -28px rgba(0, 0, 0, 0.55),
+    0 10px 20px -12px rgba(0, 0, 0, 0.35);
+  background: var(--color-aubergine);
+}
+.bottle-frame-image {
+  object-fit: cover;
+  transform: translate3d(0, var(--parallax-y, 0px), 0) scale(1.08);
+  transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+  will-change: transform;
+}
+.bottle-frame.is-tilting .bottle-frame-image {
+  transition: transform 0.2s linear;
+}
+.bottle-frame-ring {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-gold) 22%, transparent);
+  transition: box-shadow 0.5s ease;
+}
+.bottle-frame.is-dark .bottle-frame-ring {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-gold-soft) 28%, transparent);
+}
+.bottle-frame.is-tilting .bottle-frame-ring {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-gold) 60%, transparent);
+}
+.bottle-frame.is-dark.is-tilting .bottle-frame-ring {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-gold-soft) 60%, transparent);
+}
+.bottle-frame-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  background: radial-gradient(
+    560px circle at var(--glow-x, 50%) var(--glow-y, 50%),
+    color-mix(in srgb, var(--color-gold-soft) 32%, transparent),
+    transparent 55%
+  );
+  mix-blend-mode: screen;
+}
+.bottle-frame.is-tilting .bottle-frame-glow {
+  opacity: 1;
+}
+.bottle-frame.is-dark .bottle-frame-glow {
+  background: radial-gradient(
+    560px circle at var(--glow-x, 50%) var(--glow-y, 50%),
+    color-mix(in srgb, var(--color-gold-soft) 45%, transparent),
+    transparent 58%
+  );
+}
+@media (prefers-reduced-motion: reduce) {
+  .bottle-frame { opacity: 1; transform: none; transition: none; }
+  .bottle-frame-inner,
+  .bottle-frame-image { transform: none; transition: none; }
+  .bottle-frame-glow { display: none; }
+}
+@media (hover: none) {
+  .bottle-frame-inner { transform: none; }
+  .bottle-frame-glow { display: none; }
+}
 
 /* ——— Scroll indicator ——— */
 .scroll-cue {

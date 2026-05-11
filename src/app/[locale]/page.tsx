@@ -9,6 +9,8 @@ import { Ornament, CornerOrnament } from "@/components/Ornament";
 import { Marquee } from "@/components/Marquee";
 import { Reveal } from "@/components/Reveal";
 import { ChapterMark, ChapterBackdrop } from "@/components/Chapter";
+import { SplitText } from "@/components/SplitText";
+import { WineBottle } from "@/components/WineBottle";
 
 type Params = Promise<{ locale: string }>;
 
@@ -45,11 +47,20 @@ export default async function HomePage({ params }: { params: Params }) {
         <div className="relative mx-auto max-w-5xl px-6 lg:px-10 py-24 lg:py-28 text-center fade-rise">
           <p className="eyebrow">{dict.home.eyebrow}</p>
           <h1 className="display-hero mt-8">
-            {heroLines.map((line, i) => (
-              <span key={i} className="block">
-                {i === heroLines.length - 1 ? <em>{line}</em> : line}
-              </span>
-            ))}
+            {heroLines.map((line, i) => {
+              const isLast = i === heroLines.length - 1;
+              return (
+                <SplitText
+                  key={i}
+                  as="span"
+                  className={`block ${isLast ? "display-hero-italic" : ""}`}
+                  text={line}
+                  italicWrap={isLast}
+                  delay={i * 220}
+                  stagger={90}
+                />
+              );
+            })}
           </h1>
           <Ornament className="text-gold mx-auto mt-12" width={240} />
           <p className="lead mt-12 max-w-2xl mx-auto">{dict.home.heroLead}</p>
@@ -88,7 +99,7 @@ export default async function HomePage({ params }: { params: Params }) {
             <ChapterMark n={1} label={chapter} />
             <p className="eyebrow mt-6">{dict.founder.eyebrow}</p>
             <h2 className="display-section mt-3">
-              <em>{dict.founder.title}</em>
+              <SplitText as="span" className="display-section-italic" text={dict.founder.title} italicWrap stagger={85} />
             </h2>
             <p className="lead mt-5 max-w-xl">{dict.founder.subtitle}</p>
             <Ornament className="text-gold mt-8" width={200} />
@@ -168,7 +179,7 @@ export default async function HomePage({ params }: { params: Params }) {
             <ChapterMark n={2} label={chapter} />
             <p className="eyebrow mt-6">{dict.brand.eyebrow}</p>
             <h2 className="display-section mt-3">
-              <em>{dict.brand.title}</em>
+              <SplitText as="span" className="display-section-italic" text={dict.brand.title} italicWrap stagger={85} />
             </h2>
             <p className="lead mt-5 max-w-xl">{dict.brand.subtitle}</p>
             <Ornament className="text-gold mt-8" width={200} />
@@ -219,7 +230,9 @@ export default async function HomePage({ params }: { params: Params }) {
           <Reveal className="relative mx-auto max-w-5xl px-6 lg:px-10 flex flex-col items-center text-center">
             <ChapterMark n={3} label={chapter} />
             <p className="eyebrow mt-6">{dict.assortment.eyebrow}</p>
-            <h2 className="display-section mt-3">{dict.assortment.title}</h2>
+            <h2 className="display-section mt-3">
+              <SplitText as="span" text={dict.assortment.title} stagger={80} />
+            </h2>
             <p className="lead mt-5 max-w-2xl">{dict.assortment.subtitle}</p>
             <Ornament className="text-gold mt-8" width={200} />
           </Reveal>
@@ -246,7 +259,9 @@ export default async function HomePage({ params }: { params: Params }) {
           <Reveal className="flex flex-col items-center text-center">
             <ChapterMark n={4} label={chapter} />
             <p className="eyebrow mt-6">{dict.press.eyebrow}</p>
-            <h2 className="display-section mt-3">{dict.press.title}</h2>
+            <h2 className="display-section mt-3">
+              <SplitText as="span" text={dict.press.title} stagger={80} />
+            </h2>
             <p className="lead mt-5 max-w-2xl">{dict.press.subtitle}</p>
             <Ornament className="text-gold mt-8" width={200} />
           </Reveal>
@@ -289,7 +304,9 @@ export default async function HomePage({ params }: { params: Params }) {
           <Reveal className="flex flex-col items-center text-center">
             <ChapterMark n={5} label={chapter} />
             <p className="eyebrow mt-6">{dict.partners.eyebrow}</p>
-            <h2 className="display-section mt-3">{dict.partners.title}</h2>
+            <h2 className="display-section mt-3">
+              <SplitText as="span" text={dict.partners.title} stagger={80} />
+            </h2>
             <p className="lead mt-5 max-w-2xl">{dict.partners.subtitle}</p>
             <Ornament className="text-gold mt-8" width={200} />
           </Reveal>
@@ -338,7 +355,7 @@ export default async function HomePage({ params }: { params: Params }) {
             <ChapterMark n={6} label={chapter} className="text-gold-soft" />
             <p className="eyebrow mt-6 text-gold-soft">{dict.contact.eyebrow}</p>
             <h2 className="display-section mt-3 text-cream-soft">
-              <em className="text-gold-soft">{dict.contact.title}</em>
+              <SplitText as="span" className="text-gold-soft italic" text={dict.contact.title} italicWrap stagger={85} />
             </h2>
             <p className="lead mt-5 max-w-xl text-cream-soft/85">
               {dict.contact.subtitle}
@@ -431,18 +448,13 @@ function WinePanel({
             reverse ? "md:[&>*:first-child]:order-2" : ""
           }`}
         >
-          <Reveal>
-            <div className={`relative aspect-[3/4] overflow-hidden border ${isDark ? "border-gold-soft/30" : "border-taupe/50"} shadow`}>
-              <Image
-                src={wine.image}
-                alt={wine.name[locale]}
-                fill
-                sizes="(min-width: 768px) 45vw, 90vw"
-                className="object-cover"
-              />
-              <div className={`absolute inset-0 ring-1 ring-inset ${isDark ? "ring-gold-soft/20" : "ring-gold/15"} pointer-events-none`} />
-            </div>
-          </Reveal>
+          <WineBottle
+            src={wine.image}
+            alt={wine.name[locale]}
+            dark={isDark}
+            sizes="(min-width: 768px) 45vw, 90vw"
+          />
+
 
           <Reveal delay={150}>
             <div className="flex items-center gap-3">
@@ -455,9 +467,13 @@ function WinePanel({
               </span>
             </div>
             <h3 className={`display-section mt-4 ${titleColor}`}>
-              <em className={isDark ? "text-gold-soft" : "text-lilac-deep"}>
-                {wine.name[locale]}
-              </em>
+              <SplitText
+                as="span"
+                className={isDark ? "text-gold-soft italic" : "text-lilac-deep italic"}
+                text={wine.name[locale]}
+                italicWrap
+                stagger={90}
+              />
             </h3>
             <p className={`lead mt-5 max-w-md ${subColor}`}>
               {wine.tagline[locale]}
