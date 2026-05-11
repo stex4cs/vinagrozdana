@@ -8,6 +8,8 @@ import { Reveal } from "@/components/Reveal";
 import { SplitText } from "@/components/SplitText";
 import { WineBottle } from "@/components/WineBottle";
 import { ViewTransitionLink } from "@/components/ViewTransitionLink";
+import { JsonLd } from "@/components/JsonLd";
+import { breadcrumbLd, SITE_URL, wineProductLd } from "@/lib/seo";
 
 type Params = Promise<{ locale: string; slug: string }>;
 
@@ -31,6 +33,22 @@ export default async function WinePage({ params }: { params: Params }) {
 
   return (
     <article className="overflow-hidden">
+      <JsonLd
+        data={[
+          wineProductLd(wine, locale),
+          breadcrumbLd([
+            { name: "Vina Grozdana", url: `${SITE_URL}/${locale}` },
+            {
+              name: dict.assortment.eyebrow,
+              url: `${SITE_URL}/${locale}#asortiman`,
+            },
+            {
+              name: wine.name[locale],
+              url: `${SITE_URL}/${locale}/asortiman/${wine.slug}`,
+            },
+          ]),
+        ]}
+      />
       {/* HERO */}
       <section className={`relative border-b border-taupe/40 overflow-hidden ${isDark ? "bg-aubergine-grain text-cream-soft wine-panel-dark" : wine.slug === "osveta" ? "bg-cream" : "bg-parchment-grain"}`}>
         <div className="mx-auto max-w-6xl px-6 lg:px-10 py-20 lg:py-28 grid md:grid-cols-2 gap-12 lg:gap-20 items-center">

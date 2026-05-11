@@ -6,6 +6,8 @@ import { posts, getPost } from "@/lib/content/posts";
 import { Ornament } from "@/components/Ornament";
 import { Reveal } from "@/components/Reveal";
 import { SplitText } from "@/components/SplitText";
+import { JsonLd } from "@/components/JsonLd";
+import { articleLd, breadcrumbLd, SITE_URL } from "@/lib/seo";
 
 type Params = Promise<{ locale: string; slug: string }>;
 
@@ -31,6 +33,19 @@ export default async function PostPage({ params }: { params: Params }) {
 
   return (
     <article className="bg-cream overflow-hidden">
+      <JsonLd
+        data={[
+          articleLd(post, locale),
+          breadcrumbLd([
+            { name: "Vina Grozdana", url: `${SITE_URL}/${locale}` },
+            { name: dict.blog.title, url: `${SITE_URL}/${locale}/blog` },
+            {
+              name: post.title[locale],
+              url: `${SITE_URL}/${locale}/blog/${post.slug}`,
+            },
+          ]),
+        ]}
+      />
       <header className="bg-parchment-grain border-b border-taupe/40">
         <div className="mx-auto max-w-3xl px-6 lg:px-10 pt-20 pb-12 text-center">
           <Reveal>
